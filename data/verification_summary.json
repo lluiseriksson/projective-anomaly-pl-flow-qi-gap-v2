@@ -325,6 +325,11 @@
         "I_AB_symbolic": "16*log(2)"
       }
     ],
+    "counterexample_B_m2_tensor_spectrum": {
+      "10": 9,
+      "5": 6,
+      "0": 1
+    },
     "counterexample_C_tripartite_cmi": "0",
     "passed": true
   },

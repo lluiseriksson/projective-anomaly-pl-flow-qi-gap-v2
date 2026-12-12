@@ -446,6 +446,19 @@ def verify_suite3_quantum_info_gap_decoupling() -> dict:
     I_bell = simplify(2 * S_vN_bell)
     assert simplify(I_bell - 2 * log(2)) == 0
 
+    # Explicit 16x16 (m=2) tensor-product Bell Hamiltonian Kronecker-sum verification:
+    # H_B^(2)(Delta) = H_B(Delta) (x) I_4 + I_4 (x) H_B(Delta) has exact spectrum {0: 1, Delta: 6, 2*Delta: 9}
+    Delta_m2 = Rational(5)
+    HB_single = Delta_m2 * (eye(4) - P_bell)
+    HB_m2 = sp.kronecker_product(HB_single, eye(4)) + sp.kronecker_product(eye(4), HB_single)
+    eigs_m2 = HB_m2.eigenvals()
+    assert eigs_m2 == {Rational(0): 1, Delta_m2: 6, 2 * Delta_m2: 9}
+    rhoA_m2 = sp.kronecker_product(rhoA_bell, rhoA_bell)
+    assert rhoA_m2 == Rational(1, 4) * eye(4)
+    S_vN_m2 = -4 * Rational(1, 4) * log(Rational(1, 4))
+    assert simplify(S_vN_m2 - 2 * log(2)) == 0
+    assert simplify(2 * S_vN_m2 - 4 * log(2)) == 0
+
     ceB_table = []
     for m, Delta in [(1, Rational(1, 2)), (2, Rational(1)), (4, Rational(5)), (8, Rational(100))]:
         HB = Delta * (eye(4) - P_bell)
@@ -489,6 +502,7 @@ def verify_suite3_quantum_info_gap_decoupling() -> dict:
         },
         "counterexample_A_zero_mi": ceA_table,
         "counterexample_B_bell_volume_law": ceB_table,
+        "counterexample_B_m2_tensor_spectrum": {str(k): v for k, v in eigs_m2.items()},
         "counterexample_C_tripartite_cmi": str(cmi),
         "passed": True,
     }

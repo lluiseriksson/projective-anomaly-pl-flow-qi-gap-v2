@@ -4,7 +4,7 @@
 **Author:** Lluis Eriksson (Independent Researcher, Östersund, Sweden — `editor@airr.science`)  
 **Date:** 2026-12-12  
 **Canonical Source of Truth:** `paper.pdf`  
-**Public MIT Artifact Repository:** https://github.com/lluiseriksson/projective-anomaly-pl-flow-qi-gap-v2 (tag `v1.0.0`)
+**Public MIT Artifact Repository:** https://github.com/lluiseriksson/projective-anomaly-pl-flow-qi-gap-v2 (tag `v1.0.1`)
 
 ## Summary
 
@@ -14,4 +14,4 @@ Version 2 of Record `ARR-2026-1FKXRMCZSH9NHSY7` explicitly retracts all unproved
 2. **Pillar 2 (Discrete Gradient-Flow PL Geometry & Gauge-Orbit / Harmonic Obstructions):** Exact $L$-smooth descent lemma, $\mu \le L$ consistency bound, geometric PL convergence $(1-\mu/L)^k$, arbitrary-dimension spectral-gap-to-PL theorem, kernel flat-mode obstruction, quartic toron flat-valley PL violation ($E(t)=t^4$), and the exact $C_4$ square plaquette dichotomy ($H_{\mathrm{YM}}$ spectrum $\{0^3,4\}$, transverse $\mu_\perp=4$, filled Hodge $\Delta_1$ sandwich $2\|x\|^2 \le \langle x,\Delta_1 x\rangle \le 4\|x\|^2$ with rate $(1/2)^k$, vs.\ unfilled-cycle / $2\times 2$ torus harmonic zero modes $b_1=1,2$).
 3. **Pillar 3 (Finite-Space Information Divergences & Two-Sided MI-vs-Gap Decoupling):** Square-root-free weighted Cauchy–Schwarz, exact TV/$\chi^2$/KL data-processing inequalities, complete Pinsker hierarchy $2\operatorname{TV}^2 \le D_{\mathrm{KL}} \le \chi^2$, and exact two-sided finite-dimensional Hamiltonian counterexamples (Family A: $I=0$, $\Delta=\varepsilon\ge 0$; Family B: arbitrary $\Delta>0$, $\rho_A=\frac{1}{2}I_2$, volume-law $I_m=2m\ln 2$; Family C: exact tripartite Markov $I(A:C|B)=0$ at $\Delta=0$).
 
-All **67** headline theorems are verified in standalone zero-Mathlib Lean 4.36.0 (`-DwarningAsError=true`, 0 `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]` only), paired with an AST-audited zero-float SymPy/pytest suite (3/3 suites, 5/5 `pytest -W error`).
+All **67** headline theorems are verified in standalone zero-Mathlib Lean 4.36.0 (`-DwarningAsError=true`, 0 `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]` only), paired with an AST-audited zero-float SymPy/pytest suite (3/3 suites, 5/5 `pytest -W error`). In Lean, relative-entropy theorems are parameterized over the abstract `OrderedLogOps F` interface, and `volume_law_mi_uniform_gap_scaling` / `tripartite_markov_zero_cmi_exact` mechanize the simplified algebraic sum and already-factored zero-KL identities (Petz recovery fidelity $F=1$ is not formalized in Lean); the concrete CKT scalar proof, explicit $16\times 16$ ($m=2$) tensor-product Bell Hamiltonian gap, $8$-state tripartite Markov marginalization, $16$-state toric-code electric perturbation, and $2\times 2$ torus Betti number $b_1(T^2)=2$ are certified in `src/verify_zero_float.py`.

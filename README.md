@@ -22,8 +22,8 @@ This repository contains the complete, self-contained formal verification and ex
    - Exact $C_4$ square plaquette dichotomy over $\mathbb{Q}$: gauge invariance `H_YM d_0 = 0`, un-gauge-fixed zero gap (`{0^3, 4}`), transverse Coulomb recovery (`μ_⊥ = 4`), filled-plaquette Hodge 1-Laplacian sandwich `2‖x‖² ≤ ⟨x, Δ_1 x⟩ ≤ 4‖x‖²` (`κ = 2`, rate `(1/2)^k`), and unfilled-cycle / $2\times 2$ torus harmonic flat-mode survival ($b_1 = 1, 2$).
 
 3. **Pillar 3 — Finite-Space Information Divergences & Two-Sided MI-vs-Gap Decoupling (`lean/QuantumInfoGapDecoupling.lean`):**
-   - Square-root-free weighted Cauchy–Schwarz, exact data-processing inequalities for Total Variation, Pearson $\chi^2$-divergence, and relative entropy $\DKL$, and the complete hierarchy `2 TV² ≤ D_KL ≤ χ²`.
-   - Exact two-sided Hamiltonian counterexamples proving complete logical independence between mutual information / tripartite Markov recovery (`I(A:C|B) = 0`) and spectral mass gap `Δ`.
+   - Square-root-free weighted Cauchy–Schwarz, exact data-processing inequalities for Total Variation, Pearson $\chi^2$-divergence, and relative entropy $D_{\mathrm{KL}}$ (over the abstract `OrderedLogOps F` interface, with the concrete 1D CKT scalar bound certified in SymPy), and the complete hierarchy `2 TV² ≤ D_KL ≤ χ²`.
+   - Exact two-sided Hamiltonian counterexamples proving complete logical independence between mutual information / tripartite Markov chains (`I(A:C|B) = 0`) and spectral mass gap `Δ`. In Lean, `volume_law_mi_uniform_gap_scaling` and `tripartite_markov_zero_cmi_exact` mechanize the simplified algebraic sum and already-factored zero-KL identities (Petz recovery fidelity `F = 1` is not formalized in Lean), while the explicit $16\times 16$ (`m = 2`) tensor-product Bell Hamiltonian gap, $8$-state tripartite Markov marginalization, $16$-state toric-code electric perturbation, and $2\times 2$ torus Betti number $b_1(T^2) = 2$ are certified in `src/verify_zero_float.py`.
 
 ## Reproducing All Checks
 

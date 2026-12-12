@@ -66,7 +66,7 @@ only), paired with an AST-audited zero-float SymPy/pytest verification suite (3/
 1
 
 pytest-Werror) in public MIT repository https://github.com/lluiseriksson/projectiv
-e-anomaly-pl-flow-qi-gap-v2 (tag v1.0.0).
+e-anomaly-pl-flow-qi-gap-v2 (tag v1.0.1).
 
 1
 
@@ -121,38 +121,52 @@ v2 Status
 
 Mathematical Adjudication and v2 Replacement
 
-Result C (Thm. 8.1): RETRACTED Relied on unproved Hypothesis 1.1 and unverified continuum unsmearing
-4D continuum SU (N )
+Result C (Thm. 8.1):
+RETRACTED Relied on unproved Hypothesis 1.1 and unverified continuum unsmearing
 (Thms. 7.2–7.6). Continuum 4D YM existence and mass gap remain completely
-YM existence & OS axopen.
-ioms with gap
-Result B (Thms. 3.10, RETRACTED Extension from strong coupling (β < β0 ) to all β > 0 relied on unproved Hypoth6.3, Lem. 6.4): Allesis 1.1. No all-coupling uniform mass gap is proved here.
-coupling lattice gap
-∆phys ≥ m0 > 0
-Result E (Thm. 9.1): RETRACTED Depended on unproved Hypothesis 1.1 in d = 2 + 1. Removed from verified scope.
-d = 2 + 1 SU (N ) mass
-gap for all couplings
+4D continuum SU (N )
+open.
+YM existence & OS
+axioms with gap
+Result B (Thms. 3.10, RETRACTED Extension from strong coupling (β < β0 ) to all β > 0 relied on unproved
+6.3, Lem. 6.4):
+Hypothesis 1.1. No all-coupling uniform mass gap is proved here.
+All-coupling lattice
+gap ∆phys ≥ m0 > 0
+Result E (Thm. 9.1):
+RETRACTED Depended on unproved Hypothesis 1.1 in d = 2 + 1. Removed from verified
+d = 2 + 1 SU (N )
+scope.
+mass gap for all
+couplings
 Result D (Thm. 4.10): RETRACTED Un-gauge-fixed YM Hessians have pure-gauge zero modes (λmin = 0); torus
-4D
-gradient-flow /
-RE- H 1 ̸= 0 retains harmonic modes after Coulomb fixing; quartic valleys kill global
-spectral reduction (cf. SCOPED
+4D gradient-flow
+/
+H 1 ̸= 0 retains harmonic modes after Coulomb fixing; quartic valleys kill global
+spectral reduction (cf. RE-SCOPED
 PL. Replaced by exact discrete PL/Hodge theorems (Section 4).
 ARR-2026-7PY68QESR297W938)
-Result A (Thms. 5.7, REExact finite-space TV/χ2 /KL data-processing and Pinsker hierarchy are proved
-5.15):
-MaxEnt SCOPED
-(Section 5); Counterexamples A–C prove I(A : B) = 0 and I(A : C|B) = 0 are
+Result A (Thms. 5.7,
+RETRACTED v1 MaxEnt / Kotecký–Preiss polymer-expansion / Petz-recovery mass-gap proof
+5.15): MaxEnt
+/
+is retracted; replaced by exact finite-space TV/χ2 /KL data-processing and
+Pinsker hierarchy (Section 5), while Counterexamples A–C prove I(A : B) = 0
 clustering–recovery
-logically decoupled from ∆ > 0.
+RE-SCOPED
 bridge as mass-gap
+and I(A : C|B) = 0 are logically decoupled from ∆ > 0.
 pillar
-Thm. 2.1, Cor. 2.4, UPGRADED Generalized to Wielandt–Wintner trace no-go, exact d-fold Weyl–Heisenberg
-Rem. 2.5: Projective 1- & FORMAL- degeneracy, exact finite-dim PF-tension theorem, and exact Q and Q[ω3 ] witnesses
-form exclusion & PF IZED
-(Section 3).
-tension
-Sec. 11 ED tables (Z2 , SUPERSEDEDReplaced entirely by AST-audited zero-float SymPy/pytest verification (src/ve
+Generalized to Wielandt–Wintner trace no-go, exact d-fold Weyl–Heisenberg
+Thm. 2.1, Cor. 2.4,
+UPGRADED
+degeneracy, exact finite-dim PF-tension theorem, and exact Q and Q[ω3 ] witnesses
+Rem. 2.5: Projective
+& FORMAL(Section 3).
+1-form exclusion &
+IZED
+PF tension
+Sec. 11 ED tables (Z2 , SUPERSEDED Replaced entirely by AST-audited zero-float SymPy/pytest verification (src/ve
 Z3 g ↔ 1/g erratum,
 rify_zero_float.py, 5/5 pytest-Werror) with exact rational witnesses.
 archival Table 4)
@@ -167,13 +181,15 @@ algebraic typeclasses CommRingOpsR, FieldOpsK, and OrderedFieldOpsF. To guarante
 enable exact computable matrix witnesses, we construct two concrete field instances directly from
 Lean core integers:
 • Exact Rationals Q (Q): constructed as the quotient of pairs (a, d) ∈ Z × N>0 modulo
-a1 d2 = a2 d1 , proved to inhabit OrderedFieldOpsQ (Theorem 1.11, instOrderedFieldQ).
+a1 d2 = a2 d1 , proved to inhabit OrderedFieldOpsQ (Lean instance instOrderedFieldQ in Module 1).
 • Exact Eisenstein Cyclotomic Field Q[ω3 ] (EisensteinQ): pairs (a, b) ∈ Q2 representing
 a + bω with
 ω 2 + ω + 1 = 0 and positive-definite norm N (a + bω) = a2 − ab + b2 = 14 (2a −
 
-b)2 + 3b2 , proved to satisfy N (x) = 0 ⇐⇒ x = 0 (eisenstein_norm_eq_zero_iff) and inhabit
-FieldOpsEisensteinQ (Theorem 1.12, instFieldEisensteinQ).
+2
+2
+b) + 3b , proved to satisfy N (x) = 0 ⇐⇒ x = 0 (eisenstein_norm_eq_zero_iff) and inhabit
+FieldOpsEisensteinQ (Lean instance instFieldEisensteinQ in Module 1).
 For finite dimension n ∈ N, vectors v ∈ Rn (VecnR) and square matrices A ∈ Rn×n (MatnR)
 P
 carry finite sums finSum over Finn, matrix multiplication (AB)ij = n−1
@@ -199,8 +215,8 @@ i=0
 i=0 ui vi , and squared norm
 ∥u∥2 = ⟨u, u⟩.
 Theorem 2.1 (Foundational Matrix, Trace, and Inner-Product Identities). Over any commutative
-ring R (items 1–4) and any linearly ordered field F (items 5–6), for every finite dimension n ∈ N
-and all A, B, U, V ∈ Rn×n , u, v, x, h ∈ F n :
+ring R (items 1–3) and any linearly ordered field F (item 4), for every finite dimension n ∈ N
+and all A, B, U, V ∈ Rn×n , x, h ∈ Rn , and u, v ∈ F n :
 1. Trace cyclicity & commutator tracelessness: tr(AB) = tr(BA) and tr([A, B]) = 0, with
 tr(In ) = n · 1R (ma tT ra ce _m ul _c om m , ma tT ra ce _c om mu ta to r_ ze ro , ma tT ra ce _i d ).
 2. Similarity invariance: If V U = In , then tr(U AV ) = tr(A) (ma tT ra ce _c on ju ga ti on _i nv ar
@@ -476,7 +492,8 @@ Three Sharp Flat-Direction Obstructions and the C4 Lattice Plaquette
 Theorem 4.2 (Gauge-Orbit, Quartic Toron, and Harmonic Cohomology Obstructions). 1.
 Kernel flat-mode obstruction: If A ∈ F n×n has a nonzero flat vector g =
 ̸ 0 with Ag = 0,
-then no µ > 0 satisfies µ∥x∥2 ≤ ⟨x, Ax⟩ for all x (ga ug e_ or bi t_ fl at _m od e_ ki ll s_ co er ci vi
+2
+then no µ > 0 satisfies µ∥x∥ ≤ ⟨x, Ax⟩ for all x (ga ug e_ or bi t_ fl at _m od e_ ki ll s_ co er ci vi
 ty ).
 2. Quartic toron flat-valley PL obstruction: On the quartic valley E(t) = t4 (∇E(t) = 4t3 ,
 E∗ = 0), no global PL constant µ > 0 exists: for every µ > 0, the explicit point t = µ/(µ+16) >
@@ -490,10 +507,11 @@ and Hodge 1-Laplacian ∆1 = HYM + G. Then:
 (a) Exact gauge invariance: HYM d0 = 0 (pl aq ue tt e_ ga ug e_ in va ri an ce ).
 (b) Unfixed zero gap: g1 = (1, −1, 0, 0)⊤ ∈ Ker(HYM ) \ {0} forces global coercivity µ = 0
 (exact spectrum {03 , 4}; pl aq ue tt e_ ym _f la t_ mo de _k il ls _g ap ).
-(c) Transverse quotient recovery: On Coulomb-gauge configurations d⊤
-0 A = 0 (A0 = A1 =
-A2 = A3 ), HYM A = 4A, recovering exact µ⊥ = 4 and 1-step convergence at η = 1/4
-(pl aq ue tt e_ tr an sv er se _p l_ ex ac t ).
+(c) Transverse quotient recovery: On constant-edge configurations A0 = A1 = A2 = A3 (which
+characterize the Coulomb subspace d⊤
+0 A = 0, verified explicitly in SymPy), HYM A = 4A,
+recovering exact µ⊥ = 4 and 1-step convergence at η = 1/4 (pl aq ue tt e_ tr an sv er se _p l_
+ex ac t takes A0 = A1 = A2 = A3 directly as hypothesis).
 (d) Filled-plaquette Hodge gap (H 1 = 0): ∆1 = circ(3, 0, 1, 0) satisfies the exact spectral
 sandwich
 2∥x∥2 ≤ ⟨x, ∆1 x⟩ ≤ 4∥x∥2
@@ -510,13 +528,6 @@ despite Coulomb gauge fixing (to ru s_ cy cl e_ ha rm on ic _o bs tr uc ti on ).
 exact 2 × 2 discrete 2-torus T 2 (4 vertices, 8 links, 4 plaquettes) confirms d1 d0 = 0 and
 dim Ker(∆1 ) = b1 (T 2 ) = 2 surviving harmonic toron zero modes.
 
-5
-
-Pillar 3: Finite-Space Information Divergences and Two-Sided
-MI-vs-Spectral-Gap Decoupling
-
-Module 4 (lean/QuantumInfoGapDecoupling.lean) establishes exact finite-space monotonicity and
-Pinsker bounds alongside explicit finite-dimensional Hamiltonian counterexamples isolating the
 7
 
 (b) Gauge & Harmonic Zero Modes vs. Hodge Gap
@@ -553,6 +564,8 @@ Discrete gradient-flow iteration k
 6
 4
 
+12
+
 ×1
 
 2
@@ -561,8 +574,6 @@ Discrete gradient-flow iteration k
 10
 
 ×2
-
-12
 
 ×3
 
@@ -597,6 +608,14 @@ unfilled G = d0 d⊤
 0 , strict gap λmin = 2 on filled D (∆1 ), and b1 = 2 harmonic toron zero modes
 2
 surviving on the 2 × 2 torus T .
+
+5
+
+Pillar 3: Finite-Space Information Divergences and Two-Sided
+MI-vs-Spectral-Gap Decoupling
+
+Module 4 (lean/QuantumInfoGapDecoupling.lean) establishes exact finite-space monotonicity and
+Pinsker bounds alongside explicit finite-dimensional Hamiltonian counterexamples isolating the
 boundary of Version 1’s quantum-information bridge.
 
 5.1
@@ -652,23 +671,22 @@ i ai /wi
 2. Algebraic Pinsker–χ2 and TV/χ2 data processing: 4 TV(p, q)2 ≤ χ2 (p∥q),
 TV(Kp, Kq) ≤ TV(p, q), and χ2 (Kp∥Kq) ≤ χ2 (p∥q) (pi ns ke r_ ch i2 _e xa ct _b ou nd ,
 tv Di st _d at a_ pr oc es si ng , ch i2 Di v_ da ta _p ro ce ss in g ).
-3. Gibbs, Log-Sum, KL Data Processing, and Exact Pinsker Hierarchy: For any
+8
+
+3. Gibbs, Log-Sum, KL Data Processing, and Exact Pinsker Hierarchy: For any
 L : Or de re dL og Op sF ,
 0 ≤ 2 TV(p, q)2 ≤ DKL (p∥q) ≤ χ2 (p∥q),
-8
 
 DKL (Kp∥Kq) ≤ DKL (p∥q)
 
-(kl Di v_ no nn eg , kl Di v_ le _c hi 2D iv , lo g_ su m_ in eq ua li ty , kl Di v_ da ta _p ro ce ss in g , kl Di v_
+(kl Di v_ no nn eg , kl Di v_ le _c hi 2D iv , lo g_ su m_ in eq ua li ty , kl Di v_ da ta _p ro ce ss in g , kl Di v_
 pi ns ke r_ in eq ua li ty , pi ll ar 3_ in fo rm at io n_ di ve rg en ce _h ie ra rc hy ).
 Proof. Weighted Cauchy–Schwarz follows from the double-sum identity
 i,j wi wj (ai /wi −
 P
-P 2
 P
-2
-2
-aj /wj ) = 2( wi )( ai /wi ) − 2( ai ) ≥ 0. Applying this with wi = qi and ai = |pi − qi |
+P
+aj /wj )2 = 2( wi )( a2i /wi ) − 2( ai )2 ≥ 0. Applying this with wi = qi and ai = |pi − qi |
 yields 4 TV2 ≤ χ2 ; applying it per output row j with wi = Kji qi yields χ2 (Kp∥Kq) ≤ χ2 (p∥q).
 For DKL , ln(qi /pi ) ≤ qi /pi − 1 yields Gibbs’ inequality DKL ≥ 0, which implies the log-sum
 inequality and hence DKL (Kp∥Kq) ≤ DKL (p∥q). Finally, applying weighted Cauchy–Schwarz
@@ -684,53 +702,58 @@ P
 
 Two-Sided Mutual-Information vs. Spectral-Gap Decoupling Obstructions
 
-Version 1’s Result A established exponential Petz recovery decay from finite correlation length,
-leaving open whether rapid information decay or Markov recoverability constrains a Hamiltonian’s spectral mass gap ∆. The following exact theorem proves that mutual information (and
-tripartite conditional mutual information) and spectral mass gap are logically independent in
-finite-dimensional quantum mechanics.
+Version 1’s Result A proposed a MaxEnt clustering and exponential Petz recovery bridge from
+finite correlation length, leaving open whether rapid information decay or Markov recoverability
+constrains a Hamiltonian’s spectral mass gap ∆. The following exact theorem proves that mutual
+information (and tripartite conditional mutual information) and spectral mass gap are logically
+independent in finite-dimensional quantum mechanics, while maintaining an explicit boundary
+between what is mechanized in Lean 4 and what is certified in the zero-float SymPy suite.
 Theorem 5.2 (Two-Sided MI-vs-Spectral-Gap Decoupling Obstruction). Over any linearly
 ordered field F , on the bipartite Hilbert space HA ⊗ HB = F 2 ⊗ F 2 with exact partial trace
 TrB : F 4×4 → F 2×2 and linear entanglement entropy Slin (ρA ) = 1 − tr(ρ2A ):
 1. Counterexample A (Zero mutual information compatible with zero or arbitrarily
 small gap): For HA (ε) = diag(0, ε, 1, 1) with 0 ≤ ε ≤ 1:
 • At ε = 0, HA (0) has two orthogonal ground states e0 , e1 at energy 0 (exact mass gap ∆ = 0),
-while ρ00 = |00⟩⟨00| has pure reduced state TrB (ρ00 ) = |0⟩⟨0|, Slin = 0, and I(A : B) = 0
-(ze ro _m i_ ze ro _g ap _w it ne ss ).
+while ρ00 = |00⟩⟨00| has pure reduced state TrB (ρ00 ) = |0⟩⟨0| and Slin = 0 (mechanized in
+Lean as ze ro _m i_ ze ro _g ap _w it ne ss , whence I(A : B) = 0, also checked in SymPy).
 • For every 0 < ε ≤ 1, HA (ε) has unique pure product ground state e0 (Slin = 0, I(A :
 B) = 0, zero connected correlations) and exact spectral gap ∆ = ε (arbitrarily close to 0;
-ze ro _m i_ ar bi tr ar y_ sm al l_ ga p_ wi tn es s ).
+ze ro _m i_ ar bi tr ar y_ sm al l_ ga p_ wi tn es s in Lean).
 2. Counterexample B (Arbitrarily large spectral gap compatible with
 maximal
 /
 
 
-1
-volume-law entanglement): For any ∆ > 0, let PBell = 2 |00⟩ + |11⟩ ⟨00| + ⟨11| and
+volume-law entanglement): For any ∆ > 0, let PBell = 12 |00⟩ + |11⟩ ⟨00| + ⟨11| and
+HB (∆) = ∆(I4 − PBell ). In Lean (po si ti ve _g ap _m ax im al _e nt an gl em en t_ wi tn es s ), we
 2
-HB (∆) = ∆(I4 −PBell ). Then PBell
-= PBell , tr(PBell ) = 1, HB (∆)vBell = 0, and HB (∆)w = ∆w
-for every w ⊥ vBell (exact spectral gap ∆ > 0), while TrB (PBell ) = 12 I2 is maximally mixed
-(Slin = 12 , SvN = ln 2, I(A : B) = 2 ln 2; po si ti ve _g ap _m ax im al _e nt an gl em en t_ wi tn es s ).
-Across m decoupled Bell pairs spanning an A|B cut, the spectral gap remains uniformly ∆ > 0
-while Im (A : B) = 2m ln 2 = Θ(m) (vo lu me _l aw _m i_ un if or m_ ga p_ sc al in g ).
-3. Counterexample C (Exact tripartite Markov recovery I(A : C|B) = 0 compatible
-with ∆ = 0): Any tripartite Markov state pABC (a, b, c) = pAB (a, b)pC|B (c|b) has identically
-vanishing conditional relative entropy I(A : C|B) = 0 (exact Petz recovery fidelity F = 1;
-tr ip ar ti te _m ar ko v_ ze ro _c mi _e xa ct ) while realized on a gapless diagonal Hamiltonian HA (0)
-with ∆ = 0 (and verified explicitly on an 8-state rational tripartite distribution in SymPy).
-
-6
-
-Formalization Architecture, Verification Mapping, and Exact
-Rational Benchmarks
-
-All 67 headline theorems across Modules 1–5 are audited by lean/AuditAxioms.lean under standalone
-Lean 4.36.0 (lakebuild with -DwarningAsError=true, zero sorry, zero admit, zero native_decid
+prove unconditionally that PBell
+= PBell , tr(PBell ) = 1, HB (∆)vBell = 0, HB (∆)w = ∆w for
+every w ⊥ vBell (exact spectral gap ∆ > 0), TrB (PBell ) = 12 I2 , and Slin = 12 (with SvN = ln 2
+and I(A : B) = 2 ln 2 certified in SymPy). Across m decoupled Bell pairs spanning an A|B
+cut, the spectral gap remains uniformly ∆ > 0 while Im (A : B) = 2m ln 2 = Θ(m): in
+Lean, vo lu me _l aw _m i_ un if or m_ ga p_ sc al in g formalizes the simplified algebraic additive sum
+Pm
+r=1 (2 ln 2) = m · (2 ln 2) over Or de re dL og Op sF , whereas the m-Bell-pair tensor-product
+Hamiltonian gap check (explicit 16 × 16 m = 2 Kronecker-sum diagonalization with spectrum
+{01 , ∆6 , (2∆)9 } and m ∈ {1, 2, 4, 8} additivity table) resides in the zero-float SymPy suite
+(sr c/ ve ri fy _z er o_ fl oa t. py ).
+3. Counterexample C (Exact tripartite Markov chain I(A : C|B) = 0 compatible with
+∆ = 0): Any tripartite Markov state pABC (a, b, c) = pB (b)pA|B (a|b)pC|B (c|b) has identically
 9
 
-(b) Exact Hierarchy 2 TV2 ≤ DKL ≤ χ2 & DP
+vanishing conditional mutual information I(A : C|B) = 0 while realized on the gapless diagonal
+Hamiltonian HA (0) with ∆ = 0. In Lean, tr ip ar ti te _m ar ko v_ ze ro _c mi _e xa ct formalizes
+the
+
+P
+simplified zero-KL algebraic identity a,c pA (a)pC (c) ln (pA (a)pC (c))/(pA (a)pC (c)) = 0 over
+Or de re dL og Op sF for already-factored positive conditional distributions pA ⊗ pC , whereas full
+marginalization and exact I(A : C|B) = 0 verification on a non-trivial 8-state rational tripartite
+Markov distribution reside in the zero-float SymPy suite (sr c/ ve ri fy _z er o_ fl oa t. py ). Exact
+Petz recovery fidelity F = 1 follows classically from I(A : C|B) = 0 [8] and is not formalized
+in Lean.
 
-(a) Logical Decoupling of I(A : B) and Mass Gap Δ
 Family A: HA(ε), I = 0, Δ = ε → 0
 Family B: m Bell pairs, Δ = 0.5, I = 2mln 2
 Family B: m Bell pairs, Δ = 1.5, I = 2mln 2
@@ -750,6 +773,10 @@ Information divergence (nats)
 Exact spectral mass gap Δ
 
 3.0
+
+(b) Exact Hierarchy 2 TV2 ≤ DKL ≤ χ2 & DP
+
+(a) Logical Decoupling of I(A : B) and Mass Gap Δ
 
 0.0
 
@@ -797,11 +824,16 @@ gap ∆ > 0 with volume-law I = 2m ln 2, and Family C achieves exact tripartite 
 I(A : C|B) = 0 at ∆ = 0. (b) Exact hierarchy 2 TV2 ≤ DKL ≤ χ2 along the binary family
 p = ( 12 + t, 12 − t) vs. uniform q, with the exact rational data-processing witness (TV : 1/6 → 1/12,
 χ2 : 1/6 → 1/36).
+
+6
+
+Formalization Architecture, Verification Mapping, and Exact
+Rational Benchmarks
+
+All 67 headline theorems across Modules 1–5 are audited by lean/AuditAxioms.lean under standalone
+Lean 4.36.0 (lakebuild with -DwarningAsError=true, zero sorry, zero admit, zero native_decid
 e). Every single audited declaration depends strictly on subsets of the standard Lean axioms
-
-[propext, Classical.choice, Quot.sound].
-
-Table 2 maps the paper’s theorems to their Lean
+[propext, Classical.choice, Quot.sound]. Table 2 maps the paper’s theorems to their Lean
 declarations and zero-float SymPy suites; Table 3 records exact rational numerical benchmarks
 from data/verification_summary.json.
 
@@ -816,42 +848,23 @@ are strictly finite-dimensional. Theorem 4.1 and conditional_gauge_fixed_flow_br
 explicit conditional interface: geometric gradient-flow contraction follows only after gauge-orbit
 and harmonic zero modes are eliminated and a positive spectral gap µ > 0 is independently
 supplied.
-2. Logarithm interface in Pillar 3: Because our standalone Lean 4.36.0 development is zeroMathlib and avoids real-analytic transcendental series, relative-entropy theorems take an
-explicit algebraic OrderedLogOpsF record whose 1-variable Csiszár–Kullback–Topsøe scalar
-bound (1) is verified symbolically in SymPy via f ′′′ (x) = 4(x − 1)/x2 . All TV, χ2 , weighted
-Cauchy–Schwarz, and Hamiltonian matrix counterexample theorems (including linear entropy
-Slin and exact partial traces) are completely unconditional without OrderedLogOps.
-3. Finite-volume vs. infinite-volume anomaly framing: Theorem 3.2 shows why exact projective
-1-form symmetry cannot coexist with Perron–Frobenius uniqueness in any finite-dimensional
-Hilbert space; extending projective anomaly constraints to infinite-volume thermodynamic
-limits requires operator-algebraic defect frameworks outside the scope of finite matrix algebra.
-Reproducibility. The complete Lean 4.36.0 formalization, AST-audited zero-float SymPy
-verifier, pytest suite, vector figure scripts, and machine-readable verification summary are archived
-under an MIT license at https://github.com/lluiseriksson/projective-anomaly-pl-flo
 10
 
-Table 2: One-to-one mapping between manuscript theorems, audited Lean 4.36.0 modules (67
-declarations), and AST-audited zero-float SymPy suites.
+Table 2: Scope and formalization boundary mapping manuscript results to audited Lean 4.36.0
+modules (67 declarations) versus AST-audited zero-float SymPy suites (src/verify_zero_float.py).
 Section / Pillar
 
 Lean 4.36.0 Module
 
-Decls.
+Decls. Lean-Verified Scope vs. SymPy-Certified Extensions
 
-Key Audited Theorems & SymPy Suite
-
-Sec. 2:
+Sec. 2: Algebra
 Base
 
-Algebra
-
-LinearAlgebraBase
+LinearAlgebraBas
+e
 
 12
-
-matTrace_mul_comm, matTrace_commutator_zero,
-matTrace_conjugation_invariant, lagrange_identity,
-dot_cauchy_schwarz, eisenstein_norm_eq_zero_iff (exact
 
 Sec. 3: Pillar 1
 Anomaly
@@ -861,16 +874,16 @@ yAlgebra
 
 15
 
-Sec. 4: Pillar 2 PL
-Flow
+Sec. 4: Pillar 2
+PL Flow
 
 GradientFlowPLGe
 ometry
 
 16
 
-Sec. 5: Pillar 3 QI
-Gap
+Sec. 5: Pillar 3
+QI Gap
 
 QuantumInfoGapDe
 coupling
@@ -890,35 +903,52 @@ AuditAxioms.lean
 
 67
 
-Q & Q[ω3 ]).
-
-wielandt_wintner_central_extension_obstruction,
+Lean: matTrace_mul_comm, matTrace_commutator_zero,
+matTrace_conjugation_invariant, bilinear_sym_expand,
+lagrange_identity, dot_cauchy_schwarz,
+eisenstein_norm_eq_zero_iff, exact Q (instOrderedFieldQ) and
+Q[ω3 ] (instFieldEisensteinQ).
+Lean: wielandt_wintner_central_extension_obstruction,
 projective_commuting_ham_forces_degeneracy,
-perron_frobenius_projective_tension,
-weyl_heisenberg_d_fold_degeneracy,
+perron_frobenius_projective_tension (1D ground-state
+uniqueness as hypothesis), weyl_heisenberg_d_fold_degeneracy,
 z2_electric_link_pf_witness,
-z3_clock_shift_projective_algebra (SymPy Suite 1).
-smooth_descent_lemma, pl_mu_le_L_smooth,
+z3_clock_shift_projective_algebra. SymPy Suite 1: 16-state
+4-qubit toric-code electric perturbation (∥[H, Z1 ]∥2F = 64) and Zd
+cyclotomic witnesses for d ∈ {2, 3, 4, 5, 6}.
+Lean: smooth_descent_lemma, pl_mu_le_L_smooth,
 pl_iterated_geometric_convergence,
 quadratic_pl_from_spectral_gap,
 gauge_orbit_flat_mode_kills_coercivity,
 quartic_toron_flat_valley_kills_pl,
+plaquette_transverse_pl_exact (assuming A0 = A1 = A2 = A3 ),
 plaquette_hodge_laplacian_spectral_bounds,
-torus_cycle_harmonic_obstruction (SymPy Suite 2).
-weighted_cauchy_schwarz, pinsker_chi2_exact_bound,
-tvDist_data_processing, chi2Div_data_processing,
-klDiv_data_processing, klDiv_pinsker_inequality,
-zero_mi_zero_gap_witness,
-positive_gap_maximal_entanglement_witness,
-tripartite_markov_zero_cmi_exact (SymPy Suite 3).
-pillar1_z2_toric_code_logical_degeneracy,
-pillar1_anomaly_pf_dichotomy,
+torus_cycle_harmonic_obstruction. SymPy Suite 2: d⊤
+0 A=0
+subspace equivalence, N ∈ {3, 4, 5, 6} cycles, and 2 × 2 torus T 2 Betti
+number b1 (T 2 ) = 2.
+Lean: unconditional weighted_cauchy_schwarz,
+pinsker_chi2_exact_bound, tvDist_data_processing,
+chi2Div_data_processing, and 4 × 4 witnesses
+(zero_mi_zero_gap_witness,
+zero_mi_arbitrary_small_gap_witness,
+positive_gap_maximal_entanglement_witness); over abstract
+OrderedLogOpsF: klDiv_data_processing,
+klDiv_pinsker_inequality, plus simplified algebraic sum/zero-KL
+identities volume_law_mi_uniform_gap_scaling and
+tripartite_markov_zero_cmi_exact (Petz recovery F = 1 not
+formalized in Lean). SymPy Suite 3: concrete CKT scalar proof
+f ′′′ (x) = 4(x − 1)/x2 , explicit 16 × 16 (m = 2) tensor-product Bell
+Hamiltonian gap & m-copy scaling, and 8-state tripartite Markov
+marginalization I(A : C|B) = 0.
+Lean: pillar1_z2_toric_code_logical_degeneracy (4-state Q4
+witness), pillar1_anomaly_pf_dichotomy,
 pillar2_plaquette_hodge_pl_geometric_convergence,
 pillar3_mi_gap_logical_independence,
 conditional_gauge_fixed_flow_bridge,
 v1_retraction_obstruction_summary.
-0 sorryAx, 0 ofReduceBool, 0 trustCompiler; 5/5
-pytest-Werror.
+0 sorryAx, 0 ofReduceBool, 0 trustCompiler; 3/3 SymPy
+suites, 5/5 pytest-Werror.
 
 Table 3: Exact rational benchmarks reproduced by src/verify_zero_float.py (zero floating-point
 literals, calls, or imports) and stored in data/verification_summary.json.
@@ -944,8 +974,6 @@ x0 = (1, 0, −1, 2)⊤ , η = 1/4
 µ = 1, t = µ/(µ + 16) =
 1/17
 p = ( 21 , 13 , 16 ), q = ( 31 , 13 , 31 )
-HA (ε), HB (∆), 8-state
-Markov
 
 Spectrum {−5, +5}; ground vec (3, 1)⊤ ; ∥[H, X]∥2F = 128,
 ∥[H, Z]∥2F = 72.
@@ -956,21 +984,47 @@ d1 d0 = 0; dim Ker(∆1 ) = b1 (T 2 ) = 2 harmonic toron modes.
 1
 (4t3 )2 /(µt4 ) = 8/289 < 1 (PL violated strictly).
 2
-
-Exact rational DP kernel
-Counterexamples A, B, C
-
 1
 1
 TV : 16 → 12
 ; χ2 : 16 → 36
 ; 4 TV2 = 91 ≤ 16 = χ2 .
-HA : ∆ = ε, I = 0; HB : ∆ > 0, Slin = 12 , Im = 2m ln 2; I(A :
-C|B) = 0.
+
+HA (ε), HB (∆), 16 × 16
+(2)
+HB , 8-state Markov
+
+HA : ∆ = ε, I = 0; HB : ∆ > 0, Slin = 12 ; HB
+{01 , ∆6 , (2∆)9 }, Im = 2m ln 2; I(A : C|B) = 0.
+
+Exact rational DP kernel
+Counterexamples A, B, C
 
 11
 
-w-qi-gap-v2 (tag v1.0.0) with continuous integration verifying lakebuild, lakeenvleanlean/AuditA
+(2)
+
+spectrum
+
+2. Lean-vs-SymPy formalization boundary in Pillars 1–3: Because our standalone Lean 4.36.0
+development is zero-Mathlib and avoids real-analytic transcendental series, relative-entropy
+theorems take an abstract OrderedLogOpsF record whose concrete 1-variable Csiszár–Kullback–
+Topsøe scalar bound (1) is verified symbolically in SymPy via f ′′′ (x) = 4(x − 1)/x2 . All
+TV, χ2 , weighted Cauchy–Schwarz, and 4 × 4 Hamiltonian matrix counterexample theorems
+(including linear entropy Slin and exact partial traces) are completely unconditional without
+OrderedLogOps. Likewise, as detailed in Section 5 and Table 2, volume_law_mi_uniform_gap_scaling
+and tripartite_markov_zero_cmi_exact mechanize the simplified algebraic sum and alreadyfactored zero-KL identities in Lean (with Petz recovery fidelity F = 1 not formalized in
+Lean), while the 16 × 16 (m = 2) tensor-product Bell Hamiltonian gap, 8-state tripartite
+Markov marginalization, 16-state toric-code electric perturbation, and 2 × 2 torus Betti number
+b1 (T 2 ) = 2 are certified in the zero-float SymPy suite (src/verify_zero_float.py).
+3. Finite-volume vs. infinite-volume anomaly framing: Theorem 3.2 shows why exact projective
+1-form symmetry cannot coexist with Perron–Frobenius uniqueness in any finite-dimensional
+Hilbert space; extending projective anomaly constraints to infinite-volume thermodynamic
+limits requires operator-algebraic defect frameworks outside the scope of finite matrix algebra.
+Reproducibility. The complete Lean 4.36.0 formalization, AST-audited zero-float SymPy
+verifier, pytest suite, vector figure scripts, and machine-readable verification summary are archived
+under an MIT license at https://github.com/lluiseriksson/projective-anomaly-pl-flo
+w-qi-gap-v2 (tag v1.0.1) with continuous integration verifying lakebuild, lakeenvleanlean/AuditA
 xioms.lean, python3src/verify_zero_float.py, and pytest-v-Werrortests/.
 
 References
@@ -994,7 +1048,6 @@ chains, Commun. Math. Phys. 340 (2015), 575–611.
 Problem Description (2000).
 [10] L. Eriksson, Record ARR-2026-7PY68QESR297W938, AIRR.SCIENCE, https://airr.scien
 ce/papers/ARR-2026-7PY68QESR297W938/ (2026).
-
 12
 
 

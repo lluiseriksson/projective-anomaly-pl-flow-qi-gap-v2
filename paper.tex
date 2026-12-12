@@ -1,0 +1,383 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=2.6cm,right=2.3cm,top=2.4cm,bottom=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable,tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xurl}
+\emergencystretch=3em
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black,
+  pdftitle={Finite-Dimensional Projective Anomaly Obstructions, Discrete Gradient-Flow Polyak-Lojasiewicz Geometry with Gauge-Orbit Flat Modes, and Quantum-Information Spectral-Gap Decoupling},
+  pdfauthor={Lluis Eriksson},
+  pdfsubject={Mathematical Physics}
+]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Ker}{\operatorname{Ker}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\DKL}{D_{\mathrm{KL}}}
+\newcommand{\code}[1]{\texttt{\footnotesize\nolinkurl{#1}}}
+
+\title{\Large\bfseries Finite-Dimensional Projective Anomaly Obstructions,\\
+Discrete Gradient-Flow Polyak--\L{}ojasiewicz Geometry with Gauge-Orbit Flat Modes,\\
+and Quantum-Information Spectral-Gap Decoupling}
+
+\author{Lluis Eriksson\\[4pt]
+\normalsize Independent Researcher, \"Ostersund, Sweden\\
+\normalsize \texttt{editor@airr.science}}
+
+\date{December 12, 2026 \quad (Version 2 of Record \texttt{ARR-2026-1FKXRMCZSH9NHSY7})}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a complete, self-contained, and formally verified Version~2 reconstruction of Record \texttt{ARR-2026-1FKXRMCZSH9NHSY7}. Version~2 explicitly retracts every unproved four-dimensional continuum Yang--Mills existence claim, Osterwalder--Schrader reconstruction claim, all-coupling mass-gap claim conditioned on Hypothesis~1.1, and unconditional gradient-flow spectral reduction from Version~1, replacing them with an exact finite-dimensional mathematical theory organized around three rigorously separated pillars and their sharp obstruction boundaries.
+
+First, for finite-dimensional central extensions and projective $1$-form symmetry algebras over arbitrary fields and linearly ordered fields, we prove the Wielandt--Wintner trace obstruction prohibiting $[A,B]=c I_n$ ($n\ge 1$, $c\neq 0$), prove that invertible projective pairs $UV=\omega VU$ ($\omega\neq 1$) exclude one-dimensional eigenspaces of any commuting Hamiltonian, establish the exact Perron--Frobenius tension theorem forcing $[H,U]\neq 0$ or $[H,V]\neq 0$ whenever a finite-volume Hamiltonian has a unique ground state, and prove exact $d$-fold Weyl--Heisenberg spectral degeneracy via general linear independence of eigenvectors with distinct eigenvalues, instantiated over exact rationals $\Q$ ($\Z_2$ Pauli and Pythagorean link Hamiltonians, $4$-state toric code) and the exact Eisenstein cyclotomic field $\Q[\omega_3]$ ($\Z_3$ clock-shift matrices), together with orthogonal gauge-commutant block splitting and Casimir commutation.
+
+Second, for discrete gradient flow $x_{k+1}=x_k-\eta\nabla E(x_k)$ over arbitrary linearly ordered fields, we prove the exact $L$-smooth descent lemma, the condition-number consistency bound $\mu\le L$, geometric $\mu$-Polyak--\L{}ojasiewicz (PL) convergence $(1-\mu/L)^k$, and the arbitrary-dimension spectral-gap-to-PL theorem via Cauchy--Schwarz. We then prove three sharp obstructions: any pure-gauge kernel mode kills global coercivity ($\mu=0$), quartic toron flat valleys $E(t)=t^4$ admit no positive global PL constant, and on the discrete square plaquette $C_4$ the un-gauge-fixed Yang--Mills Hessian $H_{\mathrm{YM}}=d_1^\top d_1$ has spectrum $\{0^3,4\}$ while the filled-plaquette Hodge $1$-Laplacian $\Delta_1=d_1^\top d_1+d_0 d_0^\top$ recovers the exact spectral sandwich $2\|x\|^2\le\langle x,\Delta_1 x\rangle\le 4\|x\|^2$ ($\kappa=2$, rate $(1/2)^k$); by contrast, on unfilled cycles $S^1$ ($b_1=1$) and the $2\times 2$ torus $T^2$ ($b_1=2$), harmonic flat modes survive Coulomb gauge fixing.
+
+Third, we mechanize finite-space total variation, Pearson $\chi^2$-divergence, and relative entropy (under an explicit algebraic logarithm interface), proving square-root-free weighted Cauchy--Schwarz, exact data-processing inequalities for $\TV$, $\chi^2$, and $\DKL$, and the complete hierarchy $2\TV^2\le \DKL\le \chi^2$. We then construct exact two-sided finite-dimensional Hamiltonian counterexamples proving complete logical independence between mutual information / exact tripartite Markov recovery and spectral mass gap $\Delta$: Family~A achieves $I(A:B)=0$ with $\Delta=\varepsilon\ge 0$ arbitrarily small (including $\Delta=0$), Family~B achieves arbitrary gap $\Delta>0$ with maximally mixed $\rho_A=\frac{1}{2}I_2$ and volume-law $I(A:B)=2m\ln 2$, and Family~C achieves exact tripartite conditional mutual information $I(A:C|B)=0$ at $\Delta=0$.
+
+All $67$ headline theorems are formally verified in standalone zero-Mathlib Lean~4.36.0 (\code{-DwarningAsError=true}, zero \code{sorry}, standard axioms \code{[propext, Classical.choice, Quot.sound]} only), paired with an AST-audited zero-float SymPy/pytest verification suite ($3/3$ suites, $5/5$ \code{pytest -W error}) in public MIT repository \url{https://github.com/lluiseriksson/projective-anomaly-pl-flow-qi-gap-v2} (tag \code{v1.0.0}).
+\end{abstract}
+
+\section{Introduction, Retraction Ledger, and Epistemic Scope}\label{sec:intro}
+
+Version~1 of Record \texttt{ARR-2026-1FKXRMCZSH9NHSY7} (February 2026) proposed a three-pillar framework for the four-dimensional $SU(N)$ Yang--Mills existence and mass-gap problem combining (i) projective $1$-form symmetry anomaly algebra, (ii) gradient-flow spectral reductions (cross-referencing Record \texttt{ARR-2026-7PY68QESR297W938}, \url{https://airr.science/papers/ARR-2026-7PY68QESR297W938/}), and (iii) quantum-information maximum-entropy recovery bridges. While Version~1 contained genuine finite-dimensional algebraic and information-theoretic observations---notably its later erratum noting the finite-volume Perron--Frobenius tension against exact commuting projective $1$-form pairs---its overarching framework relied on unproved infinite-volume hypotheses (Hypothesis~1.1, absence of a bulk phase transition across all couplings), conflated finite-dimensional obstructions with continuum Osterwalder--Schrader reconstruction, omitted gauge-orbit and harmonic flat-mode obstructions in gradient flow, and left implicit whether quantum-information clustering or Petz recovery decay can logically force a uniform spectral mass gap.
+
+The purpose of Version~2 is to execute a clean, uncompromising mathematical reconstruction:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Explicit Retraction of Unproved Continuum and Millennium Claims.} Every unproved four-dimensional continuum Yang--Mills, all-coupling mass-gap, and $d=2+1$ extension claim from Version~1 is formally retracted in Table~\ref{tab:retraction}. \emph{Nothing in Version~2 proves, or claims to prove, four-dimensional continuum Yang--Mills existence or the Clay Millennium mass gap.}
+  \item \textbf{Complete First-Principles Formalization of the Three Genuine Finite-Dimensional Pillars.} Every theorem retained or newly established in Version~2 is proved completely in standalone zero-Mathlib Lean~4.36.0 across six modular files ($67$ audited headline declarations, zero \code{sorry}, zero \code{admit}, zero \code{native\_decide}, strict \code{-DwarningAsError=true}, standard axioms only) and cross-checked by an AST-audited zero-float exact rational/symbolic SymPy suite.
+  \item \textbf{Exact Two-Sided Obstruction Diagnosis.} Rather than merely retracting Version~1's overclaims in prose, we prove exact finite-dimensional obstruction theorems explaining \emph{mathematically why} each naive finite-to-continuum shortcut fails: (a) finite-volume Perron--Frobenius uniqueness is algebraically incompatible with exact commuting projective $1$-form pairs; (b) gauge orbits, discrete torus harmonic cohomology ($H^1\neq 0$), and quartic toron flat valleys destroy global coercivity and Polyak--\L{}ojasiewicz constants; and (c) zero mutual information / exact tripartite Markov recovery neither implies nor is implied by a positive spectral mass gap.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Retraction and Scope Boundary Ledger adjudicating Version~1 of Record \texttt{ARR-2026-1FKXRMCZSH9NHSY7}.}
+\label{tab:retraction}
+\renewcommand{\arraystretch}{1.18}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}p{2.9cm}p{1.9cm}X@{}}
+\toprule
+\textbf{Version~1 Claim} & \textbf{v2 Status} & \textbf{Mathematical Adjudication and v2 Replacement} \\
+\midrule
+Result~C (Thm.~8.1): 4D continuum $SU(N)$ YM existence \& OS axioms with gap & \textbf{RETRACTED} & Relied on unproved Hypothesis~1.1 and unverified continuum unsmearing (Thms.~7.2--7.6). Continuum 4D YM existence and mass gap remain completely open. \\
+Result~B (Thms.~3.10, 6.3, Lem.~6.4): All-coupling lattice gap $\Delta_{\mathrm{phys}}\ge m_0>0$ & \textbf{RETRACTED} & Extension from strong coupling ($\beta<\beta_0$) to all $\beta>0$ relied on unproved Hypothesis~1.1. No all-coupling uniform mass gap is proved here. \\
+Result~E (Thm.~9.1): $d=2+1$ $SU(N)$ mass gap for all couplings & \textbf{RETRACTED} & Depended on unproved Hypothesis~1.1 in $d=2+1$. Removed from verified scope. \\
+Result~D (Thm.~4.10): 4D gradient-flow spectral reduction (cf.\ \texttt{ARR-2026-7PY68QESR297W938}) & \textbf{RETRACTED / RE-SCOPED} & Un-gauge-fixed YM Hessians have pure-gauge zero modes ($\lambda_{\min}=0$); torus $H^1\neq 0$ retains harmonic modes after Coulomb fixing; quartic valleys kill global PL. Replaced by exact discrete PL/Hodge theorems (Section~\ref{sec:pillar2}). \\
+Result~A (Thms.~5.7, 5.15): MaxEnt clustering--recovery bridge as mass-gap pillar & \textbf{RE-SCOPED} & Exact finite-space TV/$\chi^2$/KL data-processing and Pinsker hierarchy are proved (Section~\ref{sec:pillar3}); Counterexamples~A--C prove $I(A:B)=0$ and $I(A:C|B)=0$ are logically decoupled from $\Delta>0$. \\
+Thm.~2.1, Cor.~2.4, Rem.~2.5: Projective $1$-form exclusion \& PF tension & \textbf{UPGRADED \& FORMALIZED} & Generalized to Wielandt--Wintner trace no-go, exact $d$-fold Weyl--Heisenberg degeneracy, exact finite-dim PF-tension theorem, and exact $\Q$ and $\Q[\omega_3]$ witnesses (Section~\ref{sec:pillar1}). \\
+Sec.~11 ED tables ($\Z_2$, $\Z_3$ $g\leftrightarrow 1/g$ erratum, archival Table~4) & \textbf{SUPERSEDED} & Replaced entirely by AST-audited zero-float SymPy/pytest verification (\code{src/verify\_zero\_float.py}, $5/5$ \code{pytest -W error}) with exact rational witnesses. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Relation to Companion Lattice Records.}
+Version~2 is strictly disjoint from all companion finite-volume lattice gauge reconstructions in the AIRR.SCIENCE archive, including $\mathfrak{su}(N_c)$ chart geometry (\texttt{ARR-2026-1KD8YWD6KE8SKTHQ}), triangular Volterra LSI obstructions (\texttt{ARR-2026-1M72VBGYEF9TX8KW}), audited proof-ledger interfaces (\texttt{ARR-2026-6XR934XYNJ9V1B0P}), Gribov--Zwanziger Brascamp--Lieb geometry (\texttt{ARR-2026-0PJHG1P2B09S2SXM}), O'Neill--Bakry--\'Emery curvature (\texttt{ARR-2026-4F24313TF996VSTG}), Rothaus transfer-matrix LSI pipelines (\texttt{ARR-2026-2MF2AYPVBX9V5T7Y}), multiscale Balaban--Doob trapping (\texttt{ARR-2026-6RC0ZG5NW08AZ9WD}), Efron--Stein polymer influence (\texttt{ARR-2026-6TNWJANDFS91097E}), multiscale martingale Poincar\'e propagation (\texttt{ARR-2026-6RKVSY9K529RTVRV}), finite-graph DLR specifications (\texttt{ARR-2026-0S1R9TEN1580VT82}), and Marton--Samson $\Gamma$-coupling exposure influence (\texttt{ARR-2026-15XPZCFB4T847870}). None of those records treat Wielandt--Wintner / Weyl--Heisenberg projective $1$-form degeneracy over $\Q[\omega_3]$, discrete gradient-flow PL contraction with Hodge $1$-Laplacian vs.\ quartic toron flat-mode obstructions, or two-sided quantum-information vs.\ spectral-gap decoupling witnesses.
+
+\section{Algebraic Foundations and Standalone Field Constructions}\label{sec:base}
+
+To eliminate external library dependencies and prevent hidden floating-point or tactic artifacts, all proofs in Module~1 (\code{lean/LinearAlgebraBase.lean}) are constructed from first principles over explicit algebraic typeclasses \code{CommRingOps R}, \code{FieldOps K}, and \code{OrderedFieldOps F}. To guarantee non-vacuity and enable exact computable matrix witnesses, we construct two concrete field instances directly from Lean core integers:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Exact Rationals $\Q$ (\code{Q}):} constructed as the quotient of pairs $(a,d)\in\Z\times\mathbb{N}_{>0}$ modulo $a_1 d_2 = a_2 d_1$, proved to inhabit \code{OrderedFieldOps Q} (Theorem~1.11, \code{instOrderedFieldQ}).
+  \item \textbf{Exact Eisenstein Cyclotomic Field $\Q[\omega_3]$ (\code{EisensteinQ}):} pairs $(a,b)\in \Q^2$ representing $a+b\omega$ with $\omega^2+\omega+1=0$ and positive-definite norm $N(a+b\omega)=a^2-ab+b^2=\frac{1}{4}\bigl((2a-b)^2+3b^2\bigr)$, proved to satisfy $N(x)=0\iff x=0$ (\code{eisenstein\_norm\_eq\_zero\_iff}) and inhabit \code{FieldOps EisensteinQ} (Theorem~1.12, \code{instFieldEisensteinQ}).
+\end{itemize}
+
+For finite dimension $n\in\mathbb{N}$, vectors $v\in R^n$ (\code{Vec n R}) and square matrices $A\in R^{n\times n}$ (\code{Mat n R}) carry finite sums \code{finSum} over \code{Fin n}, matrix multiplication $(AB)_{ij}=\sum_{k=0}^{n-1} A_{ik}B_{kj}$, trace $\tr(A)=\sum_{i=0}^{n-1} A_{ii}$, commutator $[A,B]=AB-BA$, inner product $\langle u,v\rangle=\sum_{i=0}^{n-1}u_i v_i$, and squared norm $\|u\|^2=\langle u,u\rangle$.
+
+\begin{theorem}[Foundational Matrix, Trace, and Inner-Product Identities]\label{thm:base}
+Over any commutative ring $R$ (items 1--4) and any linearly ordered field $F$ (items 5--6), for every finite dimension $n\in\mathbb{N}$ and all $A,B,U,V\in R^{n\times n}$, $u,v,x,h\in F^n$:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Trace cyclicity \& commutator tracelessness:} $\tr(AB)=\tr(BA)$ and $\tr([A,B])=0$, with $\tr(I_n)=n\cdot 1_R$ (\code{matTrace\_mul\_comm}, \code{matTrace\_commutator\_zero}, \code{matTrace\_id}).
+  \item \textbf{Similarity invariance:} If $VU=I_n$, then $\tr(UAV)=\tr(A)$ (\code{matTrace\_conjugation\_invariant}).
+  \item \textbf{Symmetric bilinear expansion:} If $A^\top=A$, then $\langle x+h, A(x+h)\rangle = \langle x,Ax\rangle + 2\langle h,Ax\rangle + \langle h,Ah\rangle$ (\code{bilinear\_sym\_expand}).
+  \item \textbf{Algebraic Lagrange identity \& Cauchy--Schwarz:}
+  \[
+    2\bigl(\|u\|^2\|v\|^2 - \langle u,v\rangle^2\bigr) = \sum_{i=0}^{n-1}\sum_{j=0}^{n-1} (u_i v_j - u_j v_i)^2 \ge 0, \qquad \langle u,v\rangle^2 \le \|u\|^2\|v\|^2
+  \]
+  (\code{lagrange\_identity}, \code{dot\_cauchy\_schwarz}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Exchange of summation over \code{Fin n} (\code{finSum\_comm}) gives $\tr(AB)=\sum_i\sum_k A_{ik}B_{ki}=\sum_k\sum_i B_{ki}A_{ik}=\tr(BA)$, whence $\tr([A,B])=0$. Similarity invariance follows from associativity (\code{matMul\_assoc}) and cyclicity: $\tr(UAV)=\tr(AVU)=\tr(A)$. For Cauchy--Schwarz, expanding $(u_i v_j - u_j v_i)^2 = u_i^2 v_j^2 + u_j^2 v_i^2 - 2 u_i v_i u_j v_j$ and summing over $i,j$ yields the Lagrange identity; non-negativity of squares and multiplication by $2^{-1}>0$ give $\langle u,v\rangle^2\le\|u\|^2\|v\|^2$ over any linearly ordered field without invoking square roots.
+\end{proof}
+
+\section{Pillar 1: Projective Anomaly Obstructions, Weyl--Heisenberg Degeneracy, and Perron--Frobenius Tension}\label{sec:pillar1}
+
+Module~2 (\code{lean/ProjectiveAnomalyAlgebra.lean}) establishes the exact finite-dimensional algebraic structure behind central extensions, projective $1$-form symmetry algebras, and finite-volume Perron--Frobenius uniqueness.
+
+\subsection{Central-Extension Trace No-Go and Projective Degeneracy}
+
+\begin{theorem}[Wielandt--Wintner Finite-Dimensional Central-Extension Obstruction]\label{thm:ww}
+Let $F$ be any linearly ordered field (hence characteristic $0$), let $n\ge 1$, and let $c\in F$ with $c\neq 0$. There exist no matrices $A,B\in F^{n\times n}$ satisfying $[A,B]=c I_n$ (\code{wielandt\_wintner\_central\_extension\_obstruction}). More generally, over any commutative ring $R$, if $\tr(C)\neq 0$ then $C$ cannot be realized as a finite-dimensional commutator $[A,B]$ (\code{central\_extension\_nonzero\_trace\_obstruction}).
+\end{theorem}
+
+\begin{proof}
+Taking traces of $[A,B]=c I_n$ yields $0=\tr([A,B])=\tr(c I_n)=c\cdot(n\cdot 1_F)$. Since $F$ is a linearly ordered field and $n\ge 1$, $n\cdot 1_F > 0$, hence $n\cdot 1_F \neq 0$, contradicting $c\neq 0$.
+\end{proof}
+
+We now turn to finite-dimensional multiplicative (Weyl--Heisenberg / projective $1$-form) commutation relations $UV=\omega VU$ over an arbitrary field $K$.
+
+\begin{theorem}[Projective Incompatibility and Exact Perron--Frobenius Tension]\label{thm:pf_tension}
+Let $K$ be a field, $n\ge 1$, and let $H,U,V\in K^{n\times n}$ with $U,V$ invertible and $UV=\omega VU$ for $\omega\in K$, $\omega\neq 1$.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{No simultaneous eigenvector:} $U$ and $V$ share no nonzero common eigenvector with nonzero eigenvalues (\code{projective\_pair\_no\_common\_eigenvector}), and every eigenvector of an invertible matrix has nonzero eigenvalue (\code{invertible\_eigenvector\_nonzero\_eigenvalue}).
+  \item \textbf{Degeneracy forcing:} If $[H,U]=[H,V]=0$, then no eigenspace $\Ker(H-E I_n)$ of $H$ can be one-dimensional (\code{projective\_commuting\_ham\_forces\_degeneracy}).
+  \item \textbf{Finite-volume Perron--Frobenius tension (formalizing v1 Remark~2.5):} If $H$ admits a unique (one-dimensional) ground eigenspace at energy $E_0$, then necessarily $[H,U]\neq 0$ or $[H,V]\neq 0$ (\code{perron\_frobenius\_projective\_tension}, \code{pillar1\_anomaly\_pf\_dichotomy}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+If $Uv=\lambda v$ and $Vv=\mu v$ with $v\neq 0$ and $\lambda,\mu\neq 0$, then $UVv = \mu\lambda v$ while $\omega VUv = \omega\lambda\mu v$; cancelling the nonzero scalar $\lambda\mu$ from $v\neq 0$ forces $\omega=1$, a contradiction. If $\Ker(H-EI_n)=\operatorname{span}\{v_0\}$ is one-dimensional and $HU=UH$, $HV=VH$, then $Uv_0, Vv_0\in \Ker(H-EI_n)$, so $Uv_0=\lambda v_0$ and $Vv_0=\mu v_0$ with $\lambda,\mu\neq 0$ by invertibility of $U,V$, violating part~(1). Part~(3) is the exact contrapositive of part~(2).
+\end{proof}
+
+\begin{theorem}[Exact $d$-Fold Weyl--Heisenberg Spectral Degeneracy]\label{thm:wh_dfold}
+Let $K$ be a field, $n,d\ge 1$, and let $H,U,V\in K^{n\times n}$ with $U,V$ invertible, $HV=VH$, and $UV=\omega VU$ where $\omega\in K\setminus\{0\}$ has multiplicative order at least $d$ ($\omega^r\neq 1$ for all $1\le r<d$). Suppose $v\neq 0$ satisfies $Hv=Ev$ and $Uv=\lambda v$. Then:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item For every $k\in\mathbb{N}$, $UV^k=\omega^k V^k U$ (\code{weyl\_heisenberg\_power\_comm}), and $w_k := V^k v$ is a nonzero eigenvector of $H$ with eigenvalue $E$ and of $U$ with eigenvalue $\omega^k\lambda$ (\code{weyl\_heisenberg\_ladder\_eigenvec}).
+  \item Any family of eigenvectors of an operator $U$ with pairwise distinct eigenvalues is linearly independent over $K$ (\code{distinct\_eigenvectors\_linearly\_independent}).
+  \item Consequently, the $d$ vectors $\{w_0,w_1,\dots,w_{d-1}\}$ all lie in $\Ker(H-EI_n)$ and are linearly independent over $K$, proving $\dim_K \Ker(H-EI_n)\ge d$ (\code{weyl\_heisenberg\_d\_fold\_degeneracy}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Induction on $k$ gives $UV^k=\omega^k V^k U$ and $HV^k=V^k H$; invertibility of $V^k$ ensures $V^k v\neq 0$ and $\lambda\neq 0$. For linear independence of $\{v_0,\dots,v_{m-1}\}$ with distinct $U$-eigenvalues $\{\lambda_j\}$, induction on $m$ applies $U-\lambda_{m-1}I_n$ to $\sum_{j=0}^{m-1}c_j v_j=0$, eliminating $v_{m-1}$ and yielding $\sum_{j=0}^{m-2} c_j(\lambda_j-\lambda_{m-1})v_j=0$; by induction $c_j(\lambda_j-\lambda_{m-1})=0$ hence $c_j=0$ for $j<m-1$, and finally $c_{m-1}v_{m-1}=0\implies c_{m-1}=0$. Since $\lambda\neq 0$ and $\omega^r\neq 1$ for $1\le r<d$, the eigenvalues $\omega^k\lambda$ ($0\le k<d$) are pairwise distinct.
+\end{proof}
+
+\subsection{Gauge-Commutant Block Splitting and Concrete \texorpdfstring{$\Z_2$ / $\Z_3$}{Z2 / Z3} Witnesses}
+
+For any idempotent projector $P\in R^{n\times n}$ ($P^2=P$) commuting with $H$ ($HP=PH$), setting $Q=I_n-P$ yields $Q^2=Q$, $PQ=QP=0$, zero off-diagonal couplings $PHQ=QHP=0$, and exact block decomposition $H=PHP+QHQ$ (\code{projector\_commutant\_block\_split}); any sector-constant Casimir $C=c_1 P + c_2(I_n-P)$ automatically satisfies $[C,H]=0$ (\code{casimir\_scalar\_sector\_commutes}).
+
+To verify both sides of Theorem~\ref{thm:pf_tension} and Theorem~\ref{thm:wh_dfold} constructively with zero floating-point error, we establish four exact matrix witnesses:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Exact $\Z_2$ Pauli Clock-Shift Algebra over $\Q$ (\code{pauli\_xz\_projective\_algebra}):} $XZ=-ZX$, $X^2=Z^2=I_2$, $\tr(X)=\tr(Z)=0$.
+  \item \textbf{Exact Pythagorean $\Z_2$ Electric-Link PF-Tension Witness over $\Q$ (\code{z2\_electric\_link\_pf\_witness}):}
+  \[
+    H_{\mathrm{link}} = -3X - 4Z = \begin{pmatrix}-4 & -3\\ -3 & 4\end{pmatrix}
+  \]
+  has exact rational eigenvalues $E_0=-5$ (unique $1$-dimensional ground eigenspace spanned by $(3,1)^\top$) and $E_1=+5$ (gap $\Delta=10$), while $\|[H_{\mathrm{link}},X]\|_F^2 = 128>0$ and $\|[H_{\mathrm{link}},Z]\|_F^2 = 72>0$. Across the parametric family $H(g)=-gX-g^{-1}Z$ ($g\in\{1/4,1/2,1,2,4\}$), $\Delta(g)^2=4(g^2+g^{-2})$ while $\|[H(g),X]\|_F^2=8/g^2$ and $\|[H(g),Z]\|_F^2=8g^2$ never vanish simultaneously (Figure~\ref{fig:fig1}(a)).
+  \item \textbf{Exact $\Z_2$ Toric-Code Logical Degeneracy Witness over $\Q$ (\code{pillar1\_z2\_toric\_code\_logical\_degeneracy}):} On $\Q^4$, $H_{\mathrm{TC}}=-I_2\otimes Z=\operatorname{diag}(-1,1,-1,1)$ commutes identically with $W_e=Z\otimes I_2$ and $V_m=X\otimes I_2$ ($W_e V_m=-V_m W_e$, $W_e^2=V_m^2=I_4$), forbidding a $1$-dimensional ground eigenspace (exact $2$-fold degeneracy; on the $4$-qubit/$16$-state stabilizer model verified in SymPy, two commuting logical pairs enforce exact $4$-fold degeneracy, destroyed immediately by an electric term $-g\sum X_\ell$ with $\|[H,Z_1]\|_F^2=64$).
+  \item \textbf{Exact $\Z_3$ Weyl--Heisenberg Algebra over $\Q[\omega_3]$ (\code{z3\_clock\_shift\_projective\_algebra}):} With $\omega_3\in\code{EisensteinQ}$, $Z_3=\operatorname{diag}(1,\omega_3,\omega_3^2)$ and cyclic shift $X_3$ satisfy $\omega_3\neq 1$, $\omega_3^2\neq 1$, $\omega_3^3=1$, $X_3 Z_3 = \omega_3 Z_3 X_3$, and $Z_3^3=X_3^3=I_3$; SymPy extends this exact cyclotomic check to $d\in\{2,3,4,5,6\}$ (Figure~\ref{fig:fig1}(b)).
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig1_projective_anomaly_pf_tension.pdf}
+\caption{Pillar~1 exact algebraic witnesses. (a)~Parametric $\Z_2$ link Hamiltonian $H(g)=-gX-g^{-1}Z$: spectral gap $\Delta(g)=2\sqrt{g^2+g^{-2}}$ versus strictly positive Frobenius commutator norms $\|[H(g),X]\|_F$ and $\|[H(g),Z]\|_F$, illustrating Theorem~\ref{thm:pf_tension}(3). (b)~Exact $d$-fold Weyl--Heisenberg eigenvalue multiplets $\{\omega_d^k\}$ for $d=2,3,4,5$ (Theorem~\ref{thm:wh_dfold}).}
+\label{fig:fig1}
+\end{figure}
+
+\section{Pillar 2: Discrete Gradient-Flow Polyak--\L{}ojasiewicz Geometry and Gauge-Orbit / Harmonic Flat-Mode Obstructions}\label{sec:pillar2}
+
+Module~3 (\code{lean/GradientFlowPLGeometry.lean}) replaces Version~1's informal continuum gradient-flow spectral reduction with exact finite-dimensional convergence theorems and explicit flat-direction obstructions.
+
+\subsection{\texorpdfstring{$L$}{L}-Smooth Descent, \texorpdfstring{$\mu$}{mu}-PL Contraction, and Quadratic Spectral Gaps}
+
+Over any linearly ordered field $F$, an energy $E:F^n\to F$ with gradient map $\nabla E:F^n\to F^n$ is \emph{$L$-smooth at $x$} (\code{IsLSmoothAt}) if $E(y)\le E(x)+\langle\nabla E(x),y-x\rangle+\frac{L}{2}\|y-x\|^2$ for all $y\in F^n$, and satisfies the \emph{$\mu$-Polyak--\L{}ojasiewicz (PL) inequality at $x$} relative to $E_*$ (\code{IsPLAt}) if $\mu(E(x)-E_*)\le\frac{1}{2}\|\nabla E(x)\|^2$. Discrete gradient flow updates $x_{k+1}=x_k-\eta\nabla E(x_k)$ (\code{gdStep}, \code{gdIter}).
+
+\begin{theorem}[Discrete Gradient-Flow Descent and Geometric PL Convergence]\label{thm:pl_flow}
+Let $F$ be any linearly ordered field and $n\in\mathbb{N}$.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Exact $L$-smooth descent:} If $E$ is $L$-smooth at $x$, then for every $\eta\in F$,
+  \[
+    E(x-\eta\nabla E(x)) \le E(x) - \eta\Bigl(1-\tfrac{1}{2}L\eta\Bigr)\|\nabla E(x)\|^2
+  \]
+  (\code{smooth\_descent\_lemma}), and for $L>0$ at $\eta=L^{-1}$, $E(x-L^{-1}\nabla E(x))\le E(x)-\frac{1}{2L}\|\nabla E(x)\|^2$ (\code{smooth\_optimal\_step\_descent}).
+  \item \textbf{Condition-number bound:} If $E$ is $L$-smooth ($L>0$) and $\mu$-PL at $x$ with $E_*\le E(x-L^{-1}\nabla E(x))$ and $E(x)>E_*$, then $\mu\le L$ (\code{pl\_mu\_le\_L\_smooth}).
+  \item \textbf{One-step and iterated geometric contraction:} Under global $L$-smoothness ($L>0$) and $\mu$-PL with $1-\mu/L\ge 0$, discrete gradient flow at $\eta=L^{-1}$ satisfies
+  \[
+    E(x_k) - E_* \le \Bigl(1 - \frac{\mu}{L}\Bigr)^k (E(x_0) - E_*) \qquad \forall k\in\mathbb{N}
+  \]
+  (\code{pl\_one\_step\_contraction}, \code{pl\_optimal\_step\_contraction}, \code{pl\_iterated\_geometric\_convergence}).
+  \item \textbf{Quadratic Hessian spectral-gap characterization:} For $E_A(x)=\frac{1}{2}\langle x,Ax\rangle$ with symmetric $A\in F^{n\times n}$: (i)~if $\langle h,Ah\rangle\le L\|h\|^2$ for all $h$, then $E_A$ is globally $L$-smooth (\code{quadratic\_is\_L\_smooth}); (ii)~if $\mu\|x\|^2\le\langle x,Ax\rangle$ for all $x$ ($\mu>0$), then $E_A$ satisfies global $\mu$-PL (\code{quadratic\_pl\_from\_spectral\_gap}); (iii)~along any eigenmode $Av=\lambda v$, $x_k=(1-\eta\lambda)^k v$ and $E_A(x_k)=(1-\eta\lambda)^{2k}E_A(v)$ (\code{quadratic\_eigenmode\_exact\_rate}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Item~(1) substitutes $y=x-\eta\nabla E(x)$ into $L$-smoothness. Item~(2) combines $E_*\le E(x-L^{-1}\nabla E(x))\le E(x)-\frac{\mu}{L}(E(x)-E_*)$ and divides by $E(x)-E_*>0$. Item~(3) follows by substituting $2\mu(E(x)-E_*)\le\|\nabla E(x)\|^2$ into item~(1) and inducting on $k$. For item~(4ii), Cauchy--Schwarz (Theorem~\ref{thm:base}) gives $\langle x,Ax\rangle^2 \le \|x\|^2\|Ax\|^2$; multiplying $\mu\|x\|^2\le\langle x,Ax\rangle$ by $\|Ax\|^2\ge 0$ gives $\mu\langle x,Ax\rangle^2 \le \langle x,Ax\rangle\|Ax\|^2$, and dividing by $\langle x,Ax\rangle>0$ (trivial if $0$) yields $\mu\langle x,Ax\rangle\le\|Ax\|^2$ in arbitrary finite dimension $n$ without spectral decomposition.
+\end{proof}
+
+\subsection{Three Sharp Flat-Direction Obstructions and the \texorpdfstring{$C_4$}{C4} Lattice Plaquette}
+
+\begin{theorem}[Gauge-Orbit, Quartic Toron, and Harmonic Cohomology Obstructions]\label{thm:flat_modes}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Kernel flat-mode obstruction:} If $A\in F^{n\times n}$ has a nonzero flat vector $g\neq 0$ with $Ag=0$, then no $\mu>0$ satisfies $\mu\|x\|^2\le\langle x,Ax\rangle$ for all $x$ (\code{gauge\_orbit\_flat\_mode\_kills\_coercivity}).
+  \item \textbf{Quartic toron flat-valley PL obstruction:} On the quartic valley $E(t)=t^4$ ($\nabla E(t)=4t^3$, $E_*=0$), no global PL constant $\mu>0$ exists: for every $\mu>0$, the explicit point $t=\mu/(\mu+16)>0$ satisfies $\frac{1}{2}(4t^3)^2 = 8t^6 < \mu t^4$ (\code{quartic\_toron\_flat\_valley\_kills\_pl}).
+  \item \textbf{Discrete square plaquette $C_4$ dichotomy over $\Q$:} Define the discrete gauge gradient $d_0:C^0(C_4)\to C^1(C_4)$ by $(d_0\phi)_e=\phi_{(e+1)\bmod 4}-\phi_e$, plaquette curvature $d_1 A = A_0+A_1+A_2+A_3$, un-gauge-fixed Yang--Mills Hessian $H_{\mathrm{YM}}=d_1^\top d_1$, Coulomb gauge-fixing Laplacian $G=d_0 d_0^\top$, and Hodge $1$-Laplacian $\Delta_1 = H_{\mathrm{YM}} + G$. Then:
+  \begin{enumerate}[label=(\alph*),itemsep=1pt]
+    \item \emph{Exact gauge invariance:} $H_{\mathrm{YM}} d_0 = 0$ (\code{plaquette\_gauge\_invariance}).
+    \item \emph{Unfixed zero gap:} $g_1=(1,-1,0,0)^\top\in\Ker(H_{\mathrm{YM}})\setminus\{0\}$ forces global coercivity $\mu=0$ (exact spectrum $\{0^3,4\}$; \code{plaquette\_ym\_flat\_mode\_kills\_gap}).
+    \item \emph{Transverse quotient recovery:} On Coulomb-gauge configurations $d_0^\top A=0$ ($A_0=A_1=A_2=A_3$), $H_{\mathrm{YM}} A = 4A$, recovering exact $\mu_\perp=4$ and $1$-step convergence at $\eta=1/4$ (\code{plaquette\_transverse\_pl\_exact}).
+    \item \emph{Filled-plaquette Hodge gap ($H^1=0$):} $\Delta_1 = \operatorname{circ}(3,0,1,0)$ satisfies the exact spectral sandwich
+    \[
+      2\|x\|^2 \le \langle x,\Delta_1 x\rangle \le 4\|x\|^2 \qquad \forall x\in\Q^4
+    \]
+    via the exact sum-of-squares identities $\langle x,\Delta_1 x\rangle - 2\|x\|^2 = (x_0+x_2)^2+(x_1+x_3)^2$ and $4\|x\|^2-\langle x,\Delta_1 x\rangle = (x_0-x_2)^2+(x_1-x_3)^2$ (exact spectrum $\{2^2,4^2\}$, condition number $\kappa=2$, geometric rate $(1/2)^k$ at $\eta=1/4$; \code{plaquette\_hodge\_laplacian\_spectral\_bounds}, \code{pillar2\_plaquette\_hodge\_pl\_geometric\_convergence}).
+    \item \emph{Unfilled-cycle / torus harmonic obstruction ($H^1\neq 0$):} Without a $2$-cell killing the holonomy, $h=(1,1,1,1)^\top\neq 0$ satisfies both $d_0^\top h=0$ and $G h=0$, forcing $\lambda_{\min}(G)=0$ despite Coulomb gauge fixing (\code{torus\_cycle\_harmonic\_obstruction}). In SymPy, the exact $2\times 2$ discrete $2$-torus $T^2$ ($4$ vertices, $8$ links, $4$ plaquettes) confirms $d_1 d_0=0$ and $\dim\Ker(\Delta_1)=b_1(T^2)=2$ surviving harmonic toron zero modes.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig2_gradient_flow_pl_and_flat_modes.pdf}
+\caption{Pillar~2 discrete gradient-flow geometry and flat-mode obstructions. (a)~Exact normalized energy decay $E(x_k)/E(x_0)$ on the filled-$C_4$ Hodge $1$-Laplacian ($\eta=1/4$, bounded by $(1/2)^k$) versus sub-geometric stagnation on the quartic flat valley $E(t)=t^4$ ($\mu_{\mathrm{global}}=0$). (b)~Exact rational eigenvalue spectra showing $3$ pure-gauge zero modes in $H_{\mathrm{YM}}$, $1$ harmonic zero mode in unfilled $G=d_0 d_0^\top$, strict gap $\lambda_{\min}=2$ on filled $D^2$ ($\Delta_1$), and $b_1=2$ harmonic toron zero modes surviving on the $2\times 2$ torus $T^2$.}
+\label{fig:fig2}
+\end{figure}
+
+\section{Pillar 3: Finite-Space Information Divergences and Two-Sided MI-vs-Spectral-Gap Decoupling}\label{sec:pillar3}
+
+Module~4 (\code{lean/QuantumInfoGapDecoupling.lean}) establishes exact finite-space monotonicity and Pinsker bounds alongside explicit finite-dimensional Hamiltonian counterexamples isolating the boundary of Version~1's quantum-information bridge.
+
+\subsection{Square-Root-Free Weighted Cauchy--Schwarz, Data Processing, and Pinsker Hierarchy}
+
+For finite probability distributions $p,q\in F^n$ and column-stochastic Markov kernels $K\in F^{m\times n}$ ($K_{ji}\ge 0$, $\sum_j K_{ji}=1$), we define $\TV(p,q)=\frac{1}{2}\sum_i|p_i-q_i|$ and $\chi^2(p\|q)=\sum_i (p_i-q_i)^2/q_i$. To formalize relative entropy $\DKL(p\|q)=\sum_i p_i\ln(p_i/q_i)$ over arbitrary ordered fields without introducing Lean axioms, we package the standard scalar properties of $\ln$ in an explicit structure \code{OrderedLogOps F}: $\ln(1)=0$, $\ln(xy)=\ln x+\ln y$, $\ln x\le x-1$ (strict for $x\neq 1$), and the classical $1$-variable Csisz\'ar--Kullback--Tops\o{}e scalar bound
+\begin{equation}\label{eq:ckt_scalar}
+  3(x-1)^2 \le (2x+4)(x\ln x - x + 1) \qquad \forall x>0.
+\end{equation}
+We verify \eqref{eq:ckt_scalar} symbolically in SymPy (\code{src/verify\_zero\_float.py}): setting $f(x)=(2x+4)(x\ln x-x+1)-3(x-1)^2$, exact differentiation gives $f(1)=f'(1)=f''(1)=f'''(1)=0$ and $f'''(x)=4(x-1)/x^2$, which is positive on $(1,\infty)$ and negative on $(0,1)$, forcing $f''(x)\ge 0$ everywhere and hence $f(x)\ge 0$ for all $x>0$.
+
+\begin{theorem}[Finite-Space Information Hierarchy and Data-Processing Inequalities]\label{thm:qi_hierarchy}
+Over any linearly ordered field $F$, for all strictly positive distributions $p,q\in F^{n}$ (or $F^{n+1}$ for kernel pushforwards) and any positive column-stochastic kernel $K$:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Weighted Cauchy--Schwarz (square-root-free):} For $w_i>0$, $\bigl(\sum_i a_i\bigr)^2 \le \bigl(\sum_i w_i\bigr)\bigl(\sum_i a_i^2/w_i\bigr)$ (\code{weighted\_cauchy\_schwarz}).
+  \item \textbf{Algebraic Pinsker--$\chi^2$ and TV/$\chi^2$ data processing:} $4\TV(p,q)^2\le \chi^2(p\|q)$, $\TV(Kp,Kq)\le\TV(p,q)$, and $\chi^2(Kp\|Kq)\le\chi^2(p\|q)$ (\code{pinsker\_chi2\_exact\_bound}, \code{tvDist\_data\_processing}, \code{chi2Div\_data\_processing}).
+  \item \textbf{Gibbs, Log-Sum, KL Data Processing, and Exact Pinsker Hierarchy:} For any $L:\code{OrderedLogOps F}$,
+  \[
+    0 \le 2\TV(p,q)^2 \le \DKL(p\|q) \le \chi^2(p\|q), \qquad \DKL(Kp\|Kq) \le \DKL(p\|q)
+  \]
+  (\code{klDiv\_nonneg}, \code{klDiv\_le\_chi2Div}, \code{log\_sum\_inequality}, \code{klDiv\_data\_processing}, \code{klDiv\_pinsker\_inequality}, \code{pillar3\_information\_divergence\_hierarchy}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Weighted Cauchy--Schwarz follows from the double-sum identity $\sum_{i,j} w_i w_j(a_i/w_i - a_j/w_j)^2 = 2(\sum w_i)(\sum a_i^2/w_i) - 2(\sum a_i)^2 \ge 0$. Applying this with $w_i=q_i$ and $a_i=|p_i-q_i|$ yields $4\TV^2\le \chi^2$; applying it per output row $j$ with $w_i=K_{ji}q_i$ yields $\chi^2(Kp\|Kq)\le\chi^2(p\|q)$. For $\DKL$, $\ln(q_i/p_i)\le q_i/p_i-1$ yields Gibbs' inequality $\DKL\ge 0$, which implies the log-sum inequality and hence $\DKL(Kp\|Kq)\le \DKL(p\|q)$. Finally, applying weighted Cauchy--Schwarz with $w_i=2p_i+4q_i$ ($\sum_i w_i=6$) and $a_i=|p_i-q_i|$, then applying \eqref{eq:ckt_scalar} to $x_i=p_i/q_i$ multiplied by $q_i^2/w_i$, gives $(2\TV)^2 \le 6\sum_i (p_i-q_i)^2/(2p_i+4q_i) \le 2\sum_i (p_i\ln(p_i/q_i)-p_i+q_i) = 2\DKL(p\|q)$, i.e.\ $2\TV^2\le\DKL$ with zero square roots or calculus.
+\end{proof}
+
+\subsection{Two-Sided Mutual-Information vs.\ Spectral-Gap Decoupling Obstructions}
+
+Version~1's Result~A established exponential Petz recovery decay from finite correlation length, leaving open whether rapid information decay or Markov recoverability constrains a Hamiltonian's spectral mass gap $\Delta$. The following exact theorem proves that mutual information (and tripartite conditional mutual information) and spectral mass gap are \emph{logically independent} in finite-dimensional quantum mechanics.
+
+\begin{theorem}[Two-Sided MI-vs-Spectral-Gap Decoupling Obstruction]\label{thm:mi_gap_decoupling}
+Over any linearly ordered field $F$, on the bipartite Hilbert space $\mathcal{H}_A\otimes\mathcal{H}_B = F^2\otimes F^2$ with exact partial trace $\Tr_B:F^{4\times 4}\to F^{2\times 2}$ and linear entanglement entropy $S_{\mathrm{lin}}(\rho_A)=1-\tr(\rho_A^2)$:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Counterexample~A (Zero mutual information compatible with zero or arbitrarily small gap):} For $H_A(\varepsilon)=\operatorname{diag}(0,\varepsilon,1,1)$ with $0\le\varepsilon\le 1$:
+  \begin{itemize}[leftmargin=*,itemsep=1pt]
+    \item At $\varepsilon=0$, $H_A(0)$ has two orthogonal ground states $e_0,e_1$ at energy $0$ (exact mass gap $\Delta=0$), while $\rho_{00}=|00\rangle\langle 00|$ has pure reduced state $\Tr_B(\rho_{00})=|0\rangle\langle 0|$, $S_{\mathrm{lin}}=0$, and $I(A:B)=0$ (\code{zero\_mi\_zero\_gap\_witness}).
+    \item For every $0<\varepsilon\le 1$, $H_A(\varepsilon)$ has unique pure product ground state $e_0$ ($S_{\mathrm{lin}}=0$, $I(A:B)=0$, zero connected correlations) and exact spectral gap $\Delta=\varepsilon$ (arbitrarily close to $0$; \code{zero\_mi\_arbitrary\_small\_gap\_witness}).
+  \end{itemize}
+  \item \textbf{Counterexample~B (Arbitrarily large spectral gap compatible with maximal / volume-law entanglement):} For any $\Delta>0$, let $P_{\mathrm{Bell}}=\frac{1}{2}\bigl(|00\rangle+|11\rangle\bigr)\bigl(\langle 00|+\langle 11|\bigr)$ and $H_B(\Delta)=\Delta(I_4-P_{\mathrm{Bell}})$. Then $P_{\mathrm{Bell}}^2=P_{\mathrm{Bell}}$, $\tr(P_{\mathrm{Bell}})=1$, $H_B(\Delta)v_{\mathrm{Bell}}=0$, and $H_B(\Delta)w=\Delta w$ for every $w\perp v_{\mathrm{Bell}}$ (exact spectral gap $\Delta>0$), while $\Tr_B(P_{\mathrm{Bell}})=\frac{1}{2}I_2$ is maximally mixed ($S_{\mathrm{lin}}=\frac{1}{2}$, $S_{\mathrm{vN}}=\ln 2$, $I(A:B)=2\ln 2$; \code{positive\_gap\_maximal\_entanglement\_witness}). Across $m$ decoupled Bell pairs spanning an $A|B$ cut, the spectral gap remains uniformly $\Delta>0$ while $I_m(A:B)=2m\ln 2=\Theta(m)$ (\code{volume\_law\_mi\_uniform\_gap\_scaling}).
+  \item \textbf{Counterexample~C (Exact tripartite Markov recovery $I(A:C|B)=0$ compatible with $\Delta=0$):} Any tripartite Markov state $p_{ABC}(a,b,c)=p_{AB}(a,b)p_{C|B}(c|b)$ has identically vanishing conditional relative entropy $I(A:C|B)=0$ (exact Petz recovery fidelity $F=1$; \code{tripartite\_markov\_zero\_cmi\_exact}) while realized on a gapless diagonal Hamiltonian $H_A(0)$ with $\Delta=0$ (and verified explicitly on an $8$-state rational tripartite distribution in SymPy).
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig3_mi_vs_mass_gap_decoupling.pdf}
+\caption{Pillar~3 quantum-information decoupling and exact divergence hierarchy. (a)~The $(I(A:B),\Delta)$ phase plane: Family~A spans $I=0$ down to $\Delta=0$, Family~B achieves arbitrary gap $\Delta>0$ with volume-law $I=2m\ln 2$, and Family~C achieves exact tripartite Markov recovery $I(A:C|B)=0$ at $\Delta=0$. (b)~Exact hierarchy $2\TV^2\le\DKL\le\chi^2$ along the binary family $p=(\frac{1}{2}+t,\frac{1}{2}-t)$ vs.\ uniform $q$, with the exact rational data-processing witness ($\TV: 1/6\to 1/12$, $\chi^2: 1/6\to 1/36$).}
+\label{fig:fig3}
+\end{figure}
+
+\section{Formalization Architecture, Verification Mapping, and Exact Rational Benchmarks}\label{sec:verification}
+
+All $67$ headline theorems across Modules~1--5 are audited by \code{lean/AuditAxioms.lean} under standalone Lean~4.36.0 (\code{lake build} with \code{-DwarningAsError=true}, zero \code{sorry}, zero \code{admit}, zero \code{native\_decide}). Every single audited declaration depends strictly on subsets of the standard Lean axioms \code{[propext, Classical.choice, Quot.sound]}. Table~\ref{tab:mapping} maps the paper's theorems to their Lean declarations and zero-float SymPy suites; Table~\ref{tab:benchmarks} records exact rational numerical benchmarks from \code{data/verification\_summary.json}.
+
+\begin{table}[htbp]
+\centering
+\caption{One-to-one mapping between manuscript theorems, audited Lean~4.36.0 modules ($67$ declarations), and AST-audited zero-float SymPy suites.}
+\label{tab:mapping}
+\renewcommand{\arraystretch}{1.15}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}p{2.3cm}p{2.9cm}p{0.8cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Section / Pillar} & \textbf{Lean~4.36.0 Module} & \textbf{Decls.} & \textbf{Key Audited Theorems \& SymPy Suite} \\
+\midrule
+Sec.~\ref{sec:base}: Algebra Base & \code{LinearAlgebraBase} & 12 & \code{matTrace\_mul\_comm}, \code{matTrace\_commutator\_zero}, \code{matTrace\_conjugation\_invariant}, \code{lagrange\_identity}, \code{dot\_cauchy\_schwarz}, \code{eisenstein\_norm\_eq\_zero\_iff} (exact $\Q$ \& $\Q[\omega_3]$). \\
+Sec.~\ref{sec:pillar1}: Pillar~1 Anomaly & \code{ProjectiveAnomalyAlgebra} & 15 & \code{wielandt\_wintner\_central\_extension\_obstruction}, \code{projective\_commuting\_ham\_forces\_degeneracy}, \code{perron\_frobenius\_projective\_tension}, \code{weyl\_heisenberg\_d\_fold\_degeneracy}, \code{z2\_electric\_link\_pf\_witness}, \code{z3\_clock\_shift\_projective\_algebra} (SymPy Suite~1). \\
+Sec.~\ref{sec:pillar2}: Pillar~2 PL Flow & \code{GradientFlowPLGeometry} & 16 & \code{smooth\_descent\_lemma}, \code{pl\_mu\_le\_L\_smooth}, \code{pl\_iterated\_geometric\_convergence}, \code{quadratic\_pl\_from\_spectral\_gap}, \code{gauge\_orbit\_flat\_mode\_kills\_coercivity}, \code{quartic\_toron\_flat\_valley\_kills\_pl}, \code{plaquette\_hodge\_laplacian\_spectral\_bounds}, \code{torus\_cycle\_harmonic\_obstruction} (SymPy Suite~2). \\
+Sec.~\ref{sec:pillar3}: Pillar~3 QI Gap & \code{QuantumInfoGapDecoupling} & 16 & \code{weighted\_cauchy\_schwarz}, \code{pinsker\_chi2\_exact\_bound}, \code{tvDist\_data\_processing}, \code{chi2Div\_data\_processing}, \code{klDiv\_data\_processing}, \code{klDiv\_pinsker\_inequality}, \code{zero\_mi\_zero\_gap\_witness}, \code{positive\_gap\_maximal\_entanglement\_witness}, \code{tripartite\_markov\_zero\_cmi\_exact} (SymPy Suite~3). \\
+Synthesis \& Interface & \code{UnifiedObstructionInterface} & 8 & \code{pillar1\_z2\_toric\_code\_logical\_degeneracy}, \code{pillar1\_anomaly\_pf\_dichotomy}, \code{pillar2\_plaquette\_hodge\_pl\_geometric\_convergence}, \code{pillar3\_mi\_gap\_logical\_independence}, \code{conditional\_gauge\_fixed\_flow\_bridge}, \code{v1\_retraction\_obstruction\_summary}. \\
+\midrule
+\textbf{Total Audited} & \code{AuditAxioms.lean} & \textbf{67} & \textbf{0 \code{sorryAx}, 0 \code{ofReduceBool}, 0 \code{trustCompiler}; 5/5 \code{pytest -W error}.} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact rational benchmarks reproduced by \code{src/verify\_zero\_float.py} (zero floating-point literals, calls, or imports) and stored in \code{data/verification\_summary.json}.}
+\label{tab:benchmarks}
+\renewcommand{\arraystretch}{1.15}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}p{3.4cm}p{3.6cm}X@{}}
+\toprule
+\textbf{Benchmark Model} & \textbf{Exact Parameter / Input} & \textbf{Exact Rational / Symbolic Verified Output} \\
+\midrule
+Pythagorean $\Z_2$ link & $H = -3X - 4Z$ & Spectrum $\{-5,+5\}$; ground vec $(3,1)^\top$; $\|[H,X]\|_F^2=128$, $\|[H,Z]\|_F^2=72$. \\
+$16$-state $\Z_2$ toric vs.\ electric & $H_0=-Z_3-Z_4$, $g=0$ vs.\ $g=1$ & $g=0$: $4$-fold ground degeneracy ($E_0=-2$); $g=1$: $\|[H,Z_1]\|_F^2=64$. \\
+Filled $C_4$ Hodge $\Delta_1$ flow & $x_0=(1,0,-1,2)^\top$, $\eta=1/4$ & $E_0=8$, $E_1=1$, $E_2=1/4$, $E_3=1/16$, $E_4=1/64 \le (1/2)^k E_0$. \\
+$2\times 2$ discrete torus $T^2$ & $4$ verts, $8$ links, $4$ plaqs & $d_1 d_0=0$; $\dim\Ker(\Delta_1)=b_1(T^2)=2$ harmonic toron modes. \\
+Quartic valley $E(t)=t^4$ & $\mu=1$, $t=\mu/(\mu+16)=1/17$ & $\frac{1}{2}(4t^3)^2 / (\mu t^4) = 8/289 < 1$ (PL violated strictly). \\
+Exact rational DP kernel & $p=(\frac{1}{2},\frac{1}{3},\frac{1}{6})$, $q=(\frac{1}{3},\frac{1}{3},\frac{1}{3})$ & $\TV: \frac{1}{6}\to\frac{1}{12}$; $\chi^2: \frac{1}{6}\to\frac{1}{36}$; $4\TV^2=\frac{1}{9}\le\frac{1}{6}=\chi^2$. \\
+Counterexamples~A, B, C & $H_A(\varepsilon)$, $H_B(\Delta)$, $8$-state Markov & $H_A$: $\Delta=\varepsilon, I=0$; $H_B$: $\Delta>0, S_{\mathrm{lin}}=\frac{1}{2}, I_m=2m\ln 2$; $I(A:C|B)=0$. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Limitations, Conditional Interface, and Conclusion}\label{sec:conclusion}
+
+\paragraph{Explicit Scope Boundaries and Non-Claims.}
+We emphasize three deliberate limitations of the present work:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \emph{No continuum 4D Yang--Mills or Millennium mass-gap claim:} All verified theorems in Version~2 are strictly finite-dimensional. Theorem~\ref{thm:pl_flow} and \code{conditional\_gauge\_fixed\_flow\_bridge} state an explicit conditional interface: geometric gradient-flow contraction follows \emph{only} after gauge-orbit and harmonic zero modes are eliminated and a positive spectral gap $\mu>0$ is independently supplied.
+  \item \emph{Logarithm interface in Pillar~3:} Because our standalone Lean~4.36.0 development is zero-Mathlib and avoids real-analytic transcendental series, relative-entropy theorems take an explicit algebraic \code{OrderedLogOps F} record whose $1$-variable Csisz\'ar--Kullback--Tops\o{}e scalar bound \eqref{eq:ckt_scalar} is verified symbolically in SymPy via $f'''(x)=4(x-1)/x^2$. All TV, $\chi^2$, weighted Cauchy--Schwarz, and Hamiltonian matrix counterexample theorems (including linear entropy $S_{\mathrm{lin}}$ and exact partial traces) are completely unconditional without \code{OrderedLogOps}.
+  \item \emph{Finite-volume vs.\ infinite-volume anomaly framing:} Theorem~\ref{thm:pf_tension} shows why exact projective $1$-form symmetry cannot coexist with Perron--Frobenius uniqueness in any finite-dimensional Hilbert space; extending projective anomaly constraints to infinite-volume thermodynamic limits requires operator-algebraic defect frameworks outside the scope of finite matrix algebra.
+\end{enumerate}
+
+\paragraph{Reproducibility.}
+The complete Lean~4.36.0 formalization, AST-audited zero-float SymPy verifier, pytest suite, vector figure scripts, and machine-readable verification summary are archived under an MIT license at \url{https://github.com/lluiseriksson/projective-anomaly-pl-flow-qi-gap-v2} (tag \code{v1.0.0}) with continuous integration verifying \code{lake build}, \code{lake env lean lean/AuditAxioms.lean}, \code{python3 src/verify\_zero\_float.py}, and \code{pytest -v -W error tests/}.
+
+\begin{thebibliography}{10}
+\bibitem{Wielandt1949} H.~Wielandt, \emph{\"Uber die Unbeschr\"anktheit der Operatoren der Quantenmechanik}, Math.\ Ann.\ \textbf{121} (1949), 21.
+\bibitem{Wintner1947} A.~Wintner, \emph{The unboundedness of quantum-mechanical matrices}, Phys.\ Rev.\ \textbf{71} (1947), 738--739.
+\bibitem{Gaiotto2015} D.~Gaiotto, A.~Kapustin, N.~Seiberg, and B.~Willett, \emph{Generalized global symmetries}, JHEP \textbf{02} (2015), 172.
+\bibitem{Polyak1963} B.~T.~Polyak, \emph{Gradient methods for minimizing functionals}, USSR Comput.\ Math.\ Math.\ Phys.\ \textbf{3} (1963), 864--878.
+\bibitem{Karimi2016} H.~Karimi, J.~Nutini, and M.~Schmidt, \emph{Linear convergence of gradient and proximal-gradient methods under the Polyak--\L{}ojasiewicz condition}, ECML PKDD (2016), 795--811.
+\bibitem{Eckmann1944} B.~Eckmann, \emph{Harmonische Funktionen und Randwertaufgaben in einem Komplex}, Comment.\ Math.\ Helv.\ \textbf{17} (1944), 240--255.
+\bibitem{Csiszar1967} I.~Csisz\'ar, \emph{Information-type measures of difference of probability distributions and indirect observations}, Studia Sci.\ Math.\ Hungar.\ \textbf{2} (1967), 299--318.
+\bibitem{FawziRenner2015} O.~Fawzi and R.~Renner, \emph{Quantum conditional mutual information and approximate Markov chains}, Commun.\ Math.\ Phys.\ \textbf{340} (2015), 575--611.
+\bibitem{JaffeWitten2000} A.~Jaffe and E.~Witten, \emph{Quantum Yang--Mills theory}, Clay Mathematics Institute Millennium Problem Description (2000).
+\bibitem{ErikssonGF2026} L.~Eriksson, \emph{Record \texttt{ARR-2026-7PY68QESR297W938}}, AIRR.SCIENCE, \url{https://airr.science/papers/ARR-2026-7PY68QESR297W938/} (2026).
+\end{thebibliography}
+
+\end{document}

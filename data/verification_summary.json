@@ -1,0 +1,332 @@
+{
+  "record_id": "ARR-2026-1FKXRMCZSH9NHSY7",
+  "version": "v2",
+  "ast_zero_float_audit": {
+    "files_audited": [
+      "verify_zero_float.py",
+      "test_projective_pl_qi.py"
+    ],
+    "float_literals": 0,
+    "float_calls": 0,
+    "forbidden_imports": 0,
+    "passed": true
+  },
+  "suite1_projective_anomaly_algebra": {
+    "wielandt_wintner_dims": [
+      {
+        "n": 2,
+        "tr_comm": "0",
+        "tr_cI": "2*c"
+      },
+      {
+        "n": 3,
+        "tr_comm": "0",
+        "tr_cI": "3*c"
+      },
+      {
+        "n": 4,
+        "tr_comm": "0",
+        "tr_cI": "4*c"
+      },
+      {
+        "n": 5,
+        "tr_comm": "0",
+        "tr_cI": "5*c"
+      },
+      {
+        "n": 6,
+        "tr_comm": "0",
+        "tr_cI": "6*c"
+      }
+    ],
+    "zd_clock_shift": [
+      {
+        "d": 2,
+        "order_verified": true,
+        "projective_exact": true,
+        "trace_zero": true,
+        "degeneracy_lower_bound": 2
+      },
+      {
+        "d": 3,
+        "order_verified": true,
+        "projective_exact": true,
+        "trace_zero": true,
+        "degeneracy_lower_bound": 3
+      },
+      {
+        "d": 4,
+        "order_verified": true,
+        "projective_exact": true,
+        "trace_zero": true,
+        "degeneracy_lower_bound": 4
+      },
+      {
+        "d": 5,
+        "order_verified": true,
+        "projective_exact": true,
+        "trace_zero": true,
+        "degeneracy_lower_bound": 5
+      },
+      {
+        "d": 6,
+        "order_verified": true,
+        "projective_exact": true,
+        "trace_zero": true,
+        "degeneracy_lower_bound": 6
+      }
+    ],
+    "z2_pythagorean_link": {
+      "eigenvalues": [
+        "-5",
+        "5"
+      ],
+      "ground_vec": [
+        "3",
+        "1"
+      ],
+      "comm_HX_frob_sq": "128",
+      "comm_HZ_frob_sq": "72"
+    },
+    "z2_parametric_family": [
+      {
+        "g": "1/4",
+        "gap_sq": "257/4",
+        "comm_X_frob_sq": "128",
+        "comm_Z_frob_sq": "1/2"
+      },
+      {
+        "g": "1/2",
+        "gap_sq": "17",
+        "comm_X_frob_sq": "32",
+        "comm_Z_frob_sq": "2"
+      },
+      {
+        "g": "1",
+        "gap_sq": "8",
+        "comm_X_frob_sq": "8",
+        "comm_Z_frob_sq": "8"
+      },
+      {
+        "g": "2",
+        "gap_sq": "17",
+        "comm_X_frob_sq": "2",
+        "comm_Z_frob_sq": "32"
+      },
+      {
+        "g": "4",
+        "gap_sq": "257/4",
+        "comm_X_frob_sq": "1/2",
+        "comm_Z_frob_sq": "128"
+      }
+    ],
+    "toric_code_4state_degeneracy": 2,
+    "toric_code_16state_degeneracy": 4,
+    "electric_perturbed_comm_frob_sq": 64,
+    "passed": true
+  },
+  "suite2_gradient_flow_pl_geometry": {
+    "c4_ym_spectrum": {
+      "0": 3,
+      "4": 1
+    },
+    "c4_gaugefix_spectrum": {
+      "0": 1,
+      "2": 2,
+      "4": 1
+    },
+    "c4_hodge_spectrum": {
+      "2": 2,
+      "4": 2
+    },
+    "c4_hodge_condition_number": "2",
+    "c4_hodge_trajectory": [
+      {
+        "k": 0,
+        "E_k": "8",
+        "pl_ceiling": "8"
+      },
+      {
+        "k": 1,
+        "E_k": "1",
+        "pl_ceiling": "4"
+      },
+      {
+        "k": 2,
+        "E_k": "1/4",
+        "pl_ceiling": "2"
+      },
+      {
+        "k": 3,
+        "E_k": "1/16",
+        "pl_ceiling": "1"
+      },
+      {
+        "k": 4,
+        "E_k": "1/64",
+        "pl_ceiling": "1/2"
+      },
+      {
+        "k": 5,
+        "E_k": "1/256",
+        "pl_ceiling": "1/4"
+      },
+      {
+        "k": 6,
+        "E_k": "1/1024",
+        "pl_ceiling": "1/8"
+      },
+      {
+        "k": 7,
+        "E_k": "1/4096",
+        "pl_ceiling": "1/16"
+      },
+      {
+        "k": 8,
+        "E_k": "1/16384",
+        "pl_ceiling": "1/32"
+      }
+    ],
+    "cycle_harmonic_checks": [
+      {
+        "N": 3,
+        "harmonic_nullity": 1
+      },
+      {
+        "N": 4,
+        "harmonic_nullity": 1
+      },
+      {
+        "N": 5,
+        "harmonic_nullity": 1
+      },
+      {
+        "N": 6,
+        "harmonic_nullity": 1
+      }
+    ],
+    "torus_2x2_betti1_harmonic_modes": 2,
+    "quartic_pl_violations": [
+      {
+        "mu": "1/10",
+        "t": "1/161",
+        "half_grad_sq": "8/17416274304961",
+        "mu_energy": "1/6718982410",
+        "ratio_lhs_over_rhs": "80/25921"
+      },
+      {
+        "mu": "1",
+        "t": "1/17",
+        "half_grad_sq": "8/24137569",
+        "mu_energy": "1/83521",
+        "ratio_lhs_over_rhs": "8/289"
+      },
+      {
+        "mu": "4",
+        "t": "1/5",
+        "half_grad_sq": "8/15625",
+        "mu_energy": "4/625",
+        "ratio_lhs_over_rhs": "2/25"
+      },
+      {
+        "mu": "16",
+        "t": "1/2",
+        "half_grad_sq": "1/8",
+        "mu_energy": "1",
+        "ratio_lhs_over_rhs": "1/8"
+      }
+    ],
+    "quartic_trajectory_first5": [
+      {
+        "k": 0,
+        "t_k": "1/2",
+        "E_k": "1/16"
+      },
+      {
+        "k": 1,
+        "t_k": "15/32",
+        "E_k": "50625/1048576"
+      },
+      {
+        "k": 2,
+        "t_k": "58065/131072",
+        "E_k": "11367310461130850625/295147905179352825856"
+      },
+      {
+        "k": 3,
+        "t_k": "3794427701251215/9007199254740992",
+        "E_k": "207293234879721487374738251587636748963542035366341571115250625/6582018229284824168619876730229402019930943462534319453394436096"
+      },
+      {
+        "k": 4,
+        "t_k": "1176731227750481154403511612003840118828882787665/2923003274661805836407369665432566039311865085952",
+        "E_k": "1917384071329608057910289913586964223186561433198170298189715477913402334048045287509169508804497663347279310204034455368382452168799309591344214620822045886642263338433299532560510391372450625/72999049881955123498258745691204661198291656115976958889267080286388402675338838184094604981077942396458276953177510516971019275542007007972042581115555427012031914789764239201325987075945660416"
+      }
+    ],
+    "passed": true
+  },
+  "suite3_quantum_info_gap_decoupling": {
+    "pinsker_scalar_f3_exact": "4*(x - 1)/x**2",
+    "rational_dp_example": {
+      "tv_before": "1/6",
+      "tv_after": "1/12",
+      "chi2_before": "1/6",
+      "chi2_after": "1/36"
+    },
+    "counterexample_A_zero_mi": [
+      {
+        "eps": "0",
+        "gap": "0",
+        "S_lin": "0",
+        "I_AB": "0"
+      },
+      {
+        "eps": "1/100",
+        "gap": "1/100",
+        "S_lin": "0",
+        "I_AB": "0"
+      },
+      {
+        "eps": "1/10",
+        "gap": "1/10",
+        "S_lin": "0",
+        "I_AB": "0"
+      },
+      {
+        "eps": "1/2",
+        "gap": "1/2",
+        "S_lin": "0",
+        "I_AB": "0"
+      }
+    ],
+    "counterexample_B_bell_volume_law": [
+      {
+        "m_bell_pairs": 1,
+        "Delta": "1/2",
+        "S_lin_per_pair": "1/2",
+        "I_AB_symbolic": "2*log(2)"
+      },
+      {
+        "m_bell_pairs": 2,
+        "Delta": "1",
+        "S_lin_per_pair": "1/2",
+        "I_AB_symbolic": "4*log(2)"
+      },
+      {
+        "m_bell_pairs": 4,
+        "Delta": "5",
+        "S_lin_per_pair": "1/2",
+        "I_AB_symbolic": "8*log(2)"
+      },
+      {
+        "m_bell_pairs": 8,
+        "Delta": "100",
+        "S_lin_per_pair": "1/2",
+        "I_AB_symbolic": "16*log(2)"
+      }
+    ],
+    "counterexample_C_tripartite_cmi": "0",
+    "passed": true
+  },
+  "all_suites_passed": true
+}

@@ -1,0 +1,85 @@
+'ProjectiveAnomalyPLQI.matTrace_add' depends on axioms: [propext]
+'ProjectiveAnomalyPLQI.matTrace_smul' depends on axioms: [propext]
+'ProjectiveAnomalyPLQI.matTrace_id' depends on axioms: [propext, Quot.sound]
+'ProjectiveAnomalyPLQI.matTrace_mul_comm' depends on axioms: [propext]
+'ProjectiveAnomalyPLQI.matTrace_commutator_zero' depends on axioms: [propext]
+'ProjectiveAnomalyPLQI.matMul_assoc' depends on axioms: [propext, Quot.sound]
+'ProjectiveAnomalyPLQI.matTrace_conjugation_invariant' depends on axioms: [propext, Quot.sound]
+'ProjectiveAnomalyPLQI.bilinear_sym_expand' depends on axioms: [propext, Quot.sound]
+'ProjectiveAnomalyPLQI.lagrange_identity' depends on axioms: [propext, Quot.sound]
+'ProjectiveAnomalyPLQI.dot_cauchy_schwarz' depends on axioms: [propext, Quot.sound]
+'ProjectiveAnomalyPLQI.finSum_comm' depends on axioms: [propext]
+'ProjectiveAnomalyPLQI.eisenstein_norm_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectiveAnomalyPLQI.wielandt_wintner_central_extension_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ProjectiveAnomalyPLQI.central_extension_nonzero_trace_obstruction' depends on axioms: [propext]
+'ProjectiveAnomalyPLQI.invertible_eigenvector_nonzero_eigenvalue' depends on axioms: [propext, Quot.sound]
+'ProjectiveAnomalyPLQI.projective_pair_no_common_eigenvector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectiveAnomalyPLQI.projective_commuting_ham_forces_degeneracy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ProjectiveAnomalyPLQI.perron_frobenius_projective_tension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectiveAnomalyPLQI.weyl_heisenberg_power_comm' depends on axioms: [propext, Quot.sound]
+'ProjectiveAnomalyPLQI.weyl_heisenberg_ladder_eigenvec' depends on axioms: [propext, Quot.sound]
+'ProjectiveAnomalyPLQI.distinct_eigenvectors_linearly_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ProjectiveAnomalyPLQI.weyl_heisenberg_d_fold_degeneracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectiveAnomalyPLQI.projector_commutant_block_split' depends on axioms: [propext, Quot.sound]
+'ProjectiveAnomalyPLQI.casimir_scalar_sector_commutes' depends on axioms: [propext, Quot.sound]
+'ProjectiveAnomalyPLQI.pauli_xz_projective_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectiveAnomalyPLQI.z2_electric_link_pf_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectiveAnomalyPLQI.z3_clock_shift_projective_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectiveAnomalyPLQI.smooth_descent_lemma' depends on axioms: [propext, Quot.sound]
+'ProjectiveAnomalyPLQI.smooth_optimal_step_descent' depends on axioms: [propext, Quot.sound]
+'ProjectiveAnomalyPLQI.pl_mu_le_L_smooth' depends on axioms: [propext, Quot.sound]
+'ProjectiveAnomalyPLQI.pl_one_step_contraction' depends on axioms: [propext, Quot.sound]
+'ProjectiveAnomalyPLQI.pl_optimal_step_contraction' depends on axioms: [propext, Quot.sound]
+'ProjectiveAnomalyPLQI.pl_iterated_geometric_convergence' depends on axioms: [propext, Quot.sound]
+'ProjectiveAnomalyPLQI.quadratic_is_L_smooth' depends on axioms: [propext, Quot.sound]
+'ProjectiveAnomalyPLQI.quadratic_pl_from_spectral_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectiveAnomalyPLQI.quadratic_eigenmode_exact_rate' depends on axioms: [propext, Quot.sound]
+'ProjectiveAnomalyPLQI.gauge_orbit_flat_mode_kills_coercivity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ProjectiveAnomalyPLQI.quartic_toron_flat_valley_kills_pl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectiveAnomalyPLQI.plaquette_gauge_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectiveAnomalyPLQI.plaquette_ym_flat_mode_kills_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectiveAnomalyPLQI.plaquette_transverse_pl_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectiveAnomalyPLQI.plaquette_hodge_laplacian_spectral_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ProjectiveAnomalyPLQI.torus_cycle_harmonic_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectiveAnomalyPLQI.applyKernel_isProbDist' depends on axioms: [propext]
+'ProjectiveAnomalyPLQI.tvDist_data_processing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectiveAnomalyPLQI.weighted_cauchy_schwarz' depends on axioms: [propext, Quot.sound]
+'ProjectiveAnomalyPLQI.pinsker_chi2_exact_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectiveAnomalyPLQI.chi2Div_nonneg' does not depend on any axioms
+'ProjectiveAnomalyPLQI.chi2Div_data_processing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectiveAnomalyPLQI.klDiv_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectiveAnomalyPLQI.klDiv_le_chi2Div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectiveAnomalyPLQI.log_sum_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectiveAnomalyPLQI.klDiv_data_processing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectiveAnomalyPLQI.klDiv_pinsker_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectiveAnomalyPLQI.zero_mi_zero_gap_witness' depends on axioms: [propext, Quot.sound]
+'ProjectiveAnomalyPLQI.zero_mi_arbitrary_small_gap_witness' depends on axioms: [propext, Quot.sound]
+'ProjectiveAnomalyPLQI.positive_gap_maximal_entanglement_witness' depends on axioms: [propext, Quot.sound]
+'ProjectiveAnomalyPLQI.volume_law_mi_uniform_gap_scaling' depends on axioms: [propext]
+'ProjectiveAnomalyPLQI.tripartite_markov_zero_cmi_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectiveAnomalyPLQI.pillar1_z2_toric_code_logical_degeneracy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ProjectiveAnomalyPLQI.pillar1_anomaly_pf_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectiveAnomalyPLQI.pillar2_plaquette_hodge_pl_geometric_convergence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ProjectiveAnomalyPLQI.pillar2_gauge_fixing_vs_harmonic_dichotomy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ProjectiveAnomalyPLQI.pillar3_information_divergence_hierarchy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ProjectiveAnomalyPLQI.pillar3_mi_gap_logical_independence' depends on axioms: [propext, Quot.sound]
+'ProjectiveAnomalyPLQI.conditional_gauge_fixed_flow_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectiveAnomalyPLQI.v1_retraction_obstruction_summary' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,40 @@
+name = "projective-anomaly-pl-qi"
+version = "2.0.0"
+defaultTargets = [
+  "LinearAlgebraBase",
+  "ProjectiveAnomalyAlgebra",
+  "GradientFlowPLGeometry",
+  "QuantumInfoGapDecoupling",
+  "UnifiedObstructionInterface",
+  "AuditAxioms"
+]
+
+[[lean_lib]]
+name = "LinearAlgebraBase"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "ProjectiveAnomalyAlgebra"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "GradientFlowPLGeometry"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "QuantumInfoGapDecoupling"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "UnifiedObstructionInterface"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "AuditAxioms"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]

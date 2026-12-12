@@ -1,0 +1,90 @@
+/-
+  AuditAxioms.lean
+  Independent axiom audit of all 67 headline theorems across Modules 1-5.
+  Verifies that every theorem uses ONLY standard Lean 4 axioms
+  [propext, Classical.choice, Quot.sound] (0 sorryAx, 0 ofReduceBool, 0 trustCompiler).
+-/
+import LinearAlgebraBase
+import ProjectiveAnomalyAlgebra
+import GradientFlowPLGeometry
+import QuantumInfoGapDecoupling
+import UnifiedObstructionInterface
+
+open ProjectiveAnomalyPLQI
+
+-- Module 1: LinearAlgebraBase (12 theorems)
+#print axioms ProjectiveAnomalyPLQI.matTrace_add
+#print axioms ProjectiveAnomalyPLQI.matTrace_smul
+#print axioms ProjectiveAnomalyPLQI.matTrace_id
+#print axioms ProjectiveAnomalyPLQI.matTrace_mul_comm
+#print axioms ProjectiveAnomalyPLQI.matTrace_commutator_zero
+#print axioms ProjectiveAnomalyPLQI.matMul_assoc
+#print axioms ProjectiveAnomalyPLQI.matTrace_conjugation_invariant
+#print axioms ProjectiveAnomalyPLQI.bilinear_sym_expand
+#print axioms ProjectiveAnomalyPLQI.lagrange_identity
+#print axioms ProjectiveAnomalyPLQI.dot_cauchy_schwarz
+#print axioms ProjectiveAnomalyPLQI.finSum_comm
+#print axioms ProjectiveAnomalyPLQI.eisenstein_norm_eq_zero_iff
+
+-- Module 2: ProjectiveAnomalyAlgebra (15 theorems)
+#print axioms ProjectiveAnomalyPLQI.wielandt_wintner_central_extension_obstruction
+#print axioms ProjectiveAnomalyPLQI.central_extension_nonzero_trace_obstruction
+#print axioms ProjectiveAnomalyPLQI.invertible_eigenvector_nonzero_eigenvalue
+#print axioms ProjectiveAnomalyPLQI.projective_pair_no_common_eigenvector
+#print axioms ProjectiveAnomalyPLQI.projective_commuting_ham_forces_degeneracy
+#print axioms ProjectiveAnomalyPLQI.perron_frobenius_projective_tension
+#print axioms ProjectiveAnomalyPLQI.weyl_heisenberg_power_comm
+#print axioms ProjectiveAnomalyPLQI.weyl_heisenberg_ladder_eigenvec
+#print axioms ProjectiveAnomalyPLQI.distinct_eigenvectors_linearly_independent
+#print axioms ProjectiveAnomalyPLQI.weyl_heisenberg_d_fold_degeneracy
+#print axioms ProjectiveAnomalyPLQI.projector_commutant_block_split
+#print axioms ProjectiveAnomalyPLQI.casimir_scalar_sector_commutes
+#print axioms ProjectiveAnomalyPLQI.pauli_xz_projective_algebra
+#print axioms ProjectiveAnomalyPLQI.z2_electric_link_pf_witness
+#print axioms ProjectiveAnomalyPLQI.z3_clock_shift_projective_algebra
+
+-- Module 3: GradientFlowPLGeometry (16 theorems)
+#print axioms ProjectiveAnomalyPLQI.smooth_descent_lemma
+#print axioms ProjectiveAnomalyPLQI.smooth_optimal_step_descent
+#print axioms ProjectiveAnomalyPLQI.pl_mu_le_L_smooth
+#print axioms ProjectiveAnomalyPLQI.pl_one_step_contraction
+#print axioms ProjectiveAnomalyPLQI.pl_optimal_step_contraction
+#print axioms ProjectiveAnomalyPLQI.pl_iterated_geometric_convergence
+#print axioms ProjectiveAnomalyPLQI.quadratic_is_L_smooth
+#print axioms ProjectiveAnomalyPLQI.quadratic_pl_from_spectral_gap
+#print axioms ProjectiveAnomalyPLQI.quadratic_eigenmode_exact_rate
+#print axioms ProjectiveAnomalyPLQI.gauge_orbit_flat_mode_kills_coercivity
+#print axioms ProjectiveAnomalyPLQI.quartic_toron_flat_valley_kills_pl
+#print axioms ProjectiveAnomalyPLQI.plaquette_gauge_invariance
+#print axioms ProjectiveAnomalyPLQI.plaquette_ym_flat_mode_kills_gap
+#print axioms ProjectiveAnomalyPLQI.plaquette_transverse_pl_exact
+#print axioms ProjectiveAnomalyPLQI.plaquette_hodge_laplacian_spectral_bounds
+#print axioms ProjectiveAnomalyPLQI.torus_cycle_harmonic_obstruction
+
+-- Module 4: QuantumInfoGapDecoupling (16 theorems)
+#print axioms ProjectiveAnomalyPLQI.applyKernel_isProbDist
+#print axioms ProjectiveAnomalyPLQI.tvDist_data_processing
+#print axioms ProjectiveAnomalyPLQI.weighted_cauchy_schwarz
+#print axioms ProjectiveAnomalyPLQI.pinsker_chi2_exact_bound
+#print axioms ProjectiveAnomalyPLQI.chi2Div_nonneg
+#print axioms ProjectiveAnomalyPLQI.chi2Div_data_processing
+#print axioms ProjectiveAnomalyPLQI.klDiv_nonneg
+#print axioms ProjectiveAnomalyPLQI.klDiv_le_chi2Div
+#print axioms ProjectiveAnomalyPLQI.log_sum_inequality
+#print axioms ProjectiveAnomalyPLQI.klDiv_data_processing
+#print axioms ProjectiveAnomalyPLQI.klDiv_pinsker_inequality
+#print axioms ProjectiveAnomalyPLQI.zero_mi_zero_gap_witness
+#print axioms ProjectiveAnomalyPLQI.zero_mi_arbitrary_small_gap_witness
+#print axioms ProjectiveAnomalyPLQI.positive_gap_maximal_entanglement_witness
+#print axioms ProjectiveAnomalyPLQI.volume_law_mi_uniform_gap_scaling
+#print axioms ProjectiveAnomalyPLQI.tripartite_markov_zero_cmi_exact
+
+-- Module 5: UnifiedObstructionInterface (8 theorems)
+#print axioms ProjectiveAnomalyPLQI.pillar1_z2_toric_code_logical_degeneracy
+#print axioms ProjectiveAnomalyPLQI.pillar1_anomaly_pf_dichotomy
+#print axioms ProjectiveAnomalyPLQI.pillar2_plaquette_hodge_pl_geometric_convergence
+#print axioms ProjectiveAnomalyPLQI.pillar2_gauge_fixing_vs_harmonic_dichotomy
+#print axioms ProjectiveAnomalyPLQI.pillar3_information_divergence_hierarchy
+#print axioms ProjectiveAnomalyPLQI.pillar3_mi_gap_logical_independence
+#print axioms ProjectiveAnomalyPLQI.conditional_gauge_fixed_flow_bridge
+#print axioms ProjectiveAnomalyPLQI.v1_retraction_obstruction_summary
